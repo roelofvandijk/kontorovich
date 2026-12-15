@@ -1,0 +1,332 @@
+\chapter{Minor arcs and complete sums}\label{chap-minor}
+
+\begin{lemma}[Centered tent and minor multiplier]\label{node-tent}
+\lean{Kontorovich.ApollonianLocalGlobal.tent_transform_zero, Kontorovich.ApollonianLocalGlobal.fourierCoeff_tentSignal, Kontorovich.ApollonianLocalGlobal.minorMultiplier_coeff}
+\leanok
+\uses{node-real}
+For $0<w\leq1/2$ the centered periodized tent has coefficient
+$\widehat T_w(k)=K_w(k)$ at every integer $k$.
+The minor multiplier for $0<w\leq1$ is a continuous signal with real
+Fourier coefficients $\one_{k=0}-\text{majorKernel}(-k)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Use the support interval of the tent, evaluate the oscillatory integral,
+and evaluate the constant coefficient separately.
+Absolute summability of the prescribed multiplier coefficients gives a
+continuous Fourier series with those coefficients.
+\end{proof}
+
+\begin{lemma}[Signed minor term and Parseval]\label{node-parseval}
+\lean{Kontorovich.ApollonianLocalGlobal.minor_eq_coeff, Kontorovich.ApollonianLocalGlobal.minor_square_bound}
+\leanok
+\uses{node-window,node-tent}
+For the product $G$ of the truncated representation signal and the minor
+multiplier, the signed minor term at $n$ is $\Re\widehat G(n)$. For any finite
+target set $A$,
+\[
+ \sum_{n\in A} (C_t(n)-M_t(n))^2\leq\int_{\R/\Z}|G(t)|^2\,dt .
+\]
+\end{lemma}
+\begin{proof}
+\leanok
+Multiplication by a row frequency shifts the coefficient index by its
+shifted value. The sign in the multiplier coefficient gives exactly the
+difference of the two truncated terms. Use the norm bound on real parts
+and Parseval to pass to the full circle energy.
+\end{proof}
+
+\begin{lemma}[Complete sums and polar congruences]\label{node-complete}
+\lean{Kontorovich.ApollonianLocalGlobal.complete_two_matched, Kontorovich.ApollonianLocalGlobal.norm_frame_complete_sq_le, Kontorovich.ApollonianLocalGlobal.norm_complete_sq_le_gcd, Kontorovich.ApollonianLocalGlobal.adjugate_dvd_of_complete_ne_zero}
+\leanok
+\uses{node-forms}
+For the normalized complete sum of the frame form with a unit numerator
+and arbitrary linear frequencies, the squared norm is at most $2/q$.
+For the form with first coordinate doubled it is at most $8/q$.
+For odd $q$, a primitive form has the sharper squared bound
+$\gcd(q,AC-B^2)/q^2$. A nonzero sum forces the corresponding
+adjugate congruences on the linear frequencies.
+\end{lemma}
+\begin{proof}
+\leanok
+The proof of BK (5.26) treats odd moduli, for which the stated bound holds. At $q=2$, $r=1$, $n=A$ and $m=C$ each phase vanishes modulo two. The sum is one and BK (5.26) requires a constant. Difference the phase and use additive-character orthogonality.
+The doubled polar kernel controls the norm. Primitivity supplies a
+unit pivot over each prime power, and the factor of two is retained at
+dyadic moduli. For odd moduli the primitive polar form gives the determinant
+bound. Translation by a polar-kernel element fixes the quadratic part
+up to a linear phase and forces that phase to be trivial in a nonzero sum.
+\end{proof}
+
+\begin{lemma}[Paired sums at a common odd modulus]\label{node-paired}
+\lean{Kontorovich.ApollonianLocalGlobal.paired_support_three, Kontorovich.ApollonianLocalGlobal.paired_reduction, Kontorovich.ApollonianLocalGlobal.paired_prime_fourth_le, Kontorovich.ApollonianLocalGlobal.paired_prime_nondegenerate, Kontorovich.ApollonianLocalGlobal.paired_power_nondegenerate, Kontorovich.ApollonianLocalGlobal.pairedAt_eq_zero, Kontorovich.ApollonianLocalGlobal.primeWeightedSum_pointwise_fourth_le, Kontorovich.ApollonianLocalGlobal.norm_weightedKloosterman_prime_pow_le, Kontorovich.ApollonianLocalGlobal.pairedAt_odd_prime_power, Kontorovich.ApollonianLocalGlobal.pairedAt_unit_conductor_fourth_le}
+\leanok
+\uses{node-complete}
+The support condition is $Cn\equiv Bm\pmod{\gcd(a^2,q_0)}$, as in BK (5.29). The extra factor of two in BK (5.32) and BK (5.34) is a misprint. The conclusions BK (5.31) and BK (5.33) are unchanged.
+At the common odd modulus the nonzero paired sum is a weighted Kloosterman
+sum with amplitude constant on unit square classes. At an odd prime
+$p$ with nonzero shift difference $a$, unit multiplier and two primitive
+forms $f,g$, its value $S$ obeys
+\[
+  p^5 |S|^4 \leq
+    12\,\gcd(p,\det f)^2\gcd(p,\det g)^2 .
+\]
+The same estimate holds for equal determinants with different dual values
+modulo $p$, even when the shift difference is zero. At an odd prime power
+$q=p^{k+1}$ with $k\geq1$, the stated nondegenerate cases give
+$|S|\leq 2q^{3/4}$ times the product of the two amplitude bounds.
+For outer modulus $c=dp$ and inner modulus $q\mid d$, the paired sum
+vanishes when $p\mid d$ and $p\nmid a$. For outer odd prime power $c$
+and positive inner prime-power conductor, the general fourth-power
+bound is $16c^3\gcd(c,a)$ times the product of the fourth powers of the
+two inner amplitude bounds. At conductor one the sum is a Ramanujan sum
+with fourth-power bound $c^3\gcd(c,a)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Center each complete sum using the polar equations and extract the dual
+phase. The two homogeneous factors give the square-class-invariant
+amplitude. Apply the weighted finite-field fourth-moment bound and
+the determinant estimates for that amplitude. At odd prime powers,
+unit-square invariance makes the amplitude descend to the prime level,
+and a primitive shift or dual difference permits the stationary estimate.
+In the unequal-modulus vanishing case the inner weight is fixed along
+outer lifts and the sum over each fibre vanishes by orthogonality of additive characters. More generally, divisibility of the shift by the
+conductor ratio is forced by the same averaging. Descend by that ratio
+and retain the gcd factor from the prime-power estimate.
+\end{proof}
+
+\begin{theorem}[Composite paired estimates]\label{node-all}
+\lean{Kontorovich.ApollonianLocalGlobal.unit_fibre_three, Kontorovich.ApollonianLocalGlobal.frame_correlation_fourth, Kontorovich.ApollonianLocalGlobal.minor_equal_bend_bound, Kontorovich.ApollonianLocalGlobal.pairedAt_dyadic_power, Kontorovich.ApollonianLocalGlobal.pairedAt_dual_composite}
+\leanok
+\uses{node-paired}
+Let $q\mid c$ be the inner and outer moduli. For frame bends $a,a'$ write $g_a=\gcd(q,a^2)$. The paired sum satisfies
+\[q^8|S|^4\ll_\epsilon c^{3+\epsilon}\gcd(c,a'-a)g_a^2 g_{a'}^2.\]
+For equal bends and nonzero integral dual difference $D$ the bound is $O((c/q)^5 g_a |D|^{1/2}c^{-9/8})$.
+\end{theorem}
+\begin{proof}
+\leanok
+At two, lift the phase to modulus $4c$ and descend the adjusted weight modulo eight. CRT preserves the shift gcd. Absorb the local constants in a subpower. At equal bends keep the dual gcd and use $\gcd(q,D)\leq |D|$. This last inequality does not treat the diagonal.
+\end{proof}
+
+\begin{theorem}[Collision reductions]\label{node-collision}
+\lean{Kontorovich.ApollonianLocalGlobal.determinant_normalization, Kontorovich.ApollonianLocalGlobal.collision_complete_square, Kontorovich.ApollonianLocalGlobal.collision_primitive_representation_normal_form, Kontorovich.ApollonianLocalGlobal.collision_neg_square_roots_card_sq_le, Kontorovich.ApollonianLocalGlobal.collision_quadratic_box_count, Kontorovich.ApollonianLocalGlobal.collision_gcd_signed_box_sum_four, Kontorovich.ApollonianLocalGlobal.card_collision_occurrences_le, Kontorovich.ApollonianLocalGlobal.collision_pairs_of_value_le, Kontorovich.ApollonianLocalGlobal.collision_signed_box_form_count, Kontorovich.ApollonianLocalGlobal.collision_class_count_le, Kontorovich.ApollonianLocalGlobal.collision_prop_5_14_indexed}
+\leanok
+\uses{node-forms}
+A primitive representation of $z>0$ yields a determinant-one normal form with middle half-coefficient $b$ satisfying $0\leq b<z$ and $b^2\equiv-a^2\bmod z$. For arbitrary representations divide the represented value by the squared gcd first. For distinct forms of common determinant $a^2$ and coefficient height $H\le K|a|$ the count in radius $M$ is $O_{\epsilon,K}((HM)^\epsilon(M^2+HM))$. The indexed version incurs the largest multiplicity.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete the primitive column by B\'ezout, then shear the other column to reduce the middle entry. The determinant gives the negative sign. Separate estimates count roots and bound signed-box gcd sums. For BK Proposition 5.14 one must also count repeated products. For positive values, the two normalizing matrices give one bounded change of variables for each pair of a form and a representation in a fixed class. The zero vector contributes one term per form.
+\end{proof}
+
+\begin{theorem}[Poisson and the signed square]\label{node-poisson}
+\lean{Kontorovich.ApollonianLocalGlobal.poisson_signal_bk, Kontorovich.ApollonianLocalGlobal.minor_phase_sign_witness, Kontorovich.ApollonianLocalGlobal.minor_square_open, Kontorovich.ApollonianLocalGlobal.minor_lattice_square_open, Kontorovich.ApollonianLocalGlobal.minor_dilation_witness, Kontorovich.ApollonianLocalGlobal.minor_paired_preimages, Kontorovich.ApollonianLocalGlobal.minorPreimages_card, Kontorovich.ApollonianLocalGlobal.minor_poisson_bk, Kontorovich.ApollonianLocalGlobal.minor_poisson_square_preimages, Kontorovich.ApollonianLocalGlobal.minor_poisson_tail_le}
+\leanok
+\uses{node-complete}
+For a smooth compactly supported weight the scalar lattice dilation $u>0$ gives Fourier frequencies $n/(uq)$ and normalization $u^{-2}$ with normalized complete sums. The sign in BK (9.4) matters for the identity, as the two signs give distinct values at $\beta=1/4$ and $a'-a=1$. Finite completion and conjugation retain the real phase $\exp(2\pi i\beta(a'-a))$. A doubled first variable produces at most four undilated paired terms.
+\end{theorem}
+\begin{proof}
+\leanok
+Use Poisson summation on each residue class. For finite completion apply character orthogonality before opening the square. The frame $(2,-1,3,2)$ gives $x^2+4y^2$. Doubling $x$ gives content four. The zero frequency has two preimages modulo two. Pull frequencies back along $(x,y)\mapsto(2x,y)$. Each fibre has at most two elements because the kernel of doubling has size at most two.
+\end{proof}
+
+\begin{theorem}[Uniform Fourier tails]\label{node-tailbound}
+\lean{Kontorovich.ApollonianLocalGlobal.quadratic_nonstationary_bound, Kontorovich.ApollonianLocalGlobal.bkQuadraticIntegral_nonstationary, Kontorovich.ApollonianLocalGlobal.minor_completed_box_error}
+\leanok
+\uses{node-poisson}
+Put $x=X/(uq_0)$. If all omitted frequencies have $x\|n\|\geq Y\geq1$ and lie beyond twice the gradient range, the discarded weight is at most $C_N u^{-2}X^2Y^{-N}x^{-3}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Rescale the Hessian and the linear frequency by the inverse frequency norm. Repeated integration by parts gives rapid decay for nonstationary phase, uniformly over this compact parameter set. The Lean proof uses the \href{../../../Vendored/OAI/Uniform.lean}{uniform nonstationary phase theorem} from OpenAI’s math repository. Use $N+3$ derivatives and sum $\|n\|^{-3}$ on the nonzero integer lattice.
+\end{proof}
+
+\begin{theorem}[Doubled dual frequencies]\label{node-dual}
+\lean{Kontorovich.ApollonianLocalGlobal.largeDualValue, Kontorovich.ApollonianLocalGlobal.minor_preimage_dual, Kontorovich.ApollonianLocalGlobal.minor_scaled_dual_normalized, Kontorovich.ApollonianLocalGlobal.minor_equal_bend_bound}
+\leanok
+\uses{node-poisson,node-all}
+The equal-bend estimate remains valid with the small integral dual difference of the scaled forms, provided it is nonzero.
+\end{theorem}
+\begin{proof}
+\leanok
+For $s=1$ when $u$ is even and $s=2$ when $u$ is odd, the dual of $Q(sx,y)$ at $(n,m)$ is $Q(sm,-n)=Cn^2-2Bsnm+As^2m^2$. A preimage can have size $q_0/2$. Multiply its dual difference by the square of the coordinate scale before comparing sizes. Its gcd with $q_0$ divides the scaled difference, so the four preimage pairs cost at most a constant factor.
+\end{proof}
+
+\begin{theorem}[Small-denominator bound]\label{node-small}
+\lean{Kontorovich.ApollonianLocalGlobal.minor_small_arc_estimate, Kontorovich.ApollonianLocalGlobal.minor_completed_retained, Kontorovich.ApollonianLocalGlobal.minor_sqrt_conductor}
+\leanok
+\uses{node-tailbound,node-fresnel,node-complete}
+In the small arcs $uq^2\le X$, $0<|\beta|TXq\le1$, with the cut bend $|a|\ge T/100$ and coefficients bounded by a fixed multiple of $T$, the signed sum for one form is $O(u/(\sqrt q\,|\beta|T))$.
+\end{theorem}
+\begin{proof}
+\leanok
+Retain a square of radius $Du$ for a fixed sufficiently large integer $D$. The stationary bound and the complete sum estimate control those terms. The rescaled spacing $X/(uq_0)$ is at least $q_0$, so the tail fits the same estimate. Restore the outer denominator by $\sqrt q\le u\sqrt{q_0}$.
+\end{proof}
+
+\begin{theorem}[Small-arc integration]\label{node-arc}
+\lean{Kontorovich.ApollonianLocalGlobal.arc_center_separation, Kontorovich.ApollonianLocalGlobal.small_arc_tent_only, Kontorovich.ApollonianLocalGlobal.small_arc_multiplier, Kontorovich.ApollonianLocalGlobal.minor_arc_integral, Kontorovich.ApollonianLocalGlobal.small_arc_energy}
+\leanok
+\uses{node-tent}
+Assume the pointwise estimate $|Z(a/q+t)|\le D/(\sqrt q\,|t|)$ away from the center and $w+|t|\le1/(qQ)$ for every selected arc with $q<Q$. Then the integral of the squared minor signal summed over those arcs is at most $2\pi QD^2/w$.
+\end{theorem}
+\begin{proof}
+\leanok
+The Farey spacing theorem in PaperLib, a Lean library of formalized mathematics, implies that only the tent at the selected centre contributes. The minor multiplier is bounded by both one and $|t|/w$. Bound the squared signal by $2D^2/(q(w^2+t^2))$ and integrate on the real line. The numerator count cancels the factor $1/q$.
+\end{proof}
+
+\begin{theorem}[Word multiplicities]\label{node-mult}
+\lean{Kontorovich.ApollonianLocalGlobal.WordShell.form_occurrences, Kontorovich.ApollonianLocalGlobal.WordShell.collision_count}
+\leanok
+\uses{node-collision,node-box}
+At fixed bend the indexed collision estimate loses at most $|I|L$ if $L$ bounds the fibres of the orbit map for the second words.
+\end{theorem}
+\begin{proof}
+\leanok
+The coefficients and bend recover the entire ordered vector. Each first word acts injectively since a reflection is an involution. Thus at most $L$ second indices give the chosen form for each first index.
+\end{proof}
+
+\begin{theorem}[Weighted word sum]\label{node-signals}
+\lean{Kontorovich.ApollonianLocalGlobal.WordShell.truncatedSignal_eq, Kontorovich.ApollonianLocalGlobal.spatialSignal_lattice, Kontorovich.ApollonianLocalGlobal.WordShell.small_arc_energy, Kontorovich.ApollonianLocalGlobal.WordShell.small_arc_bound}
+\leanok
+\uses{node-arc,node-small,node-box,node-cutoff}
+For a common shell list with $F$ retained occurrences, normalization $\lambda$, divisor cutoff $U$, and matched smooth spatial cutoffs, the small arcs cost at most
+\[2\pi Q(\lambda F U^2 K/T)^2/w.\]
+Here $K$ depends on the cutoffs, their support radius and the coefficient bound.
+\end{theorem}
+\begin{proof}
+\leanok
+Interchange the spatial sum with the truncated M\"obius sum. Reindex each sublattice by its lattice spacing. Apply the single-form estimate uniformly in the two parities and sum over divisors and occurrences.
+\end{proof}
+
+\begin{theorem}[Three denominator ranges]\label{node-cover}
+\lean{Kontorovich.ApollonianLocalGlobal.WordShell, Kontorovich.ApollonianLocalGlobal.WordShell.indices, Kontorovich.ApollonianLocalGlobal.arcEnergy, Kontorovich.ApollonianLocalGlobal.WordShell.energy_of_ranges, Kontorovich.ApollonianLocalGlobal.farey_cover, Kontorovich.ApollonianLocalGlobal.fareyPiece_integral, Kontorovich.ApollonianLocalGlobal.farey_three_ranges}
+\leanok
+\uses{node-parseval}
+Let $Z$ be the truncated representation sum multiplied by the minor-arc multiplier. Each retained pair of words is counted separately, even when two products coincide. For Farey order $F>2$ put
+\[
+ E_c=\sum_{\substack{0\leq a<c\\(a,c)=1}}
+ \int_{-1/(cF)}^{1/(cF)} |Z(a/c+t)|^2\,dt .
+\]
+Write $Q_0$ for the first cutoff and $L$ for the second. The three estimates in BK Sections 7, 8 and 9 apply to successive sums in
+\[
+ \int_0^1 |Z(t)|^2\,dt
+ \leq \sum_{1\leq c<Q_0}E_c+\sum_{Q_0\leq c<L}E_c+\sum_{L\leq c\leq F}E_c .
+\]
+The small-arc estimate bounds the first sum. All three sums use the same weights and multiplier. The three estimates for the selected shell appear in \ref{node-bk73}, \ref{node-bk85} and \ref{node-bk95}. For the normalized weights, the scale selection bounds each of the three contributions by $N/(3R)$, where $N=2^k$ and $R=N^\eta$. Thus the whole integral is at most $N^{1-\eta}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Dirichlet approximation covers the circle. Integrate the nonnegative sum of the pieces over a centered period, so the arc about zero includes both sides.
+\end{proof}
+
+\begin{theorem}[Medium denominator sums]\label{node-medium}
+\lean{Kontorovich.ApollonianLocalGlobal.medium_small_common, Kontorovich.ApollonianLocalGlobal.medium_partner_sum, Kontorovich.ApollonianLocalGlobal.medium_frame_paired}
+\leanok
+\uses{node-all,node-dual}
+Fix positive bends $a,b$ and let $d=|a-b|$. For $d>0$ and $\gcd(a,b)\le H$ the sum of the numerator in BK (8.4) over $q\le M$ is at most $H^2M\tau(abd)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Keep both bends fixed. Bound each square-root gcd by $\gcd(q,a)$ or $\gcd(q,b)$, and the fourth root by $\gcd(q,d)$. At each prime the two smaller valuations among $a,b,d$ equal the valuation of $\gcd(a,b)$. Hence the product divides $\gcd(a,b)^2\gcd(q,abd)$. Sum divisors before varying the partner. For equal bends or large common divisors use $M^{5/4}(\tau(a^2)+\tau(b^2))$ and count partners separately.
+\end{proof}
+
+\begin{theorem}[Counting partner words]\label{node-partners}
+\lean{Kontorovich.ApollonianLocalGlobal.WordShell.medium_sum, Kontorovich.ApollonianLocalGlobal.medium_dyadic_sum_le, Kontorovich.ApollonianLocalGlobal.medium_divisor_envelope}
+\leanok
+\uses{node-medium,node-slice,node-word}
+Let all positive bends be at most $B$. Suppose each residue modulo $d\le B$ contains at most $C d^{-\eta}$ words. Equal bends cost at most $CB^{-\eta}$ partners per first index. Those with common divisor exceeding $H$ cost at most $\tau(a)C(H+1)^{-\eta}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Use the class of $a$ modulo $B$ and the zero classes modulo divisors of $a$. Count both indices with multiplicity. For $1\le n\le B^3$ use $\tau(n)\ll_\epsilon B^\epsilon$ by separating small primes. On $Q\le q<2Q$ charge $Q^{-5/4}$ against the unrestricted numerator sum through $2Q$.
+\end{proof}
+
+\begin{theorem}[Farey offsets and finite sums]\label{node-offset}
+\lean{Kontorovich.ApollonianLocalGlobal.minorMultiplier_norm_le_one, Kontorovich.ApollonianLocalGlobal.arcEnergy_eq_integral_units, Kontorovich.ApollonianLocalGlobal.WordShell.minor_arc_divisors, Kontorovich.ApollonianLocalGlobal.minor_farey_tail, Kontorovich.ApollonianLocalGlobal.minor_square_with_error, Kontorovich.ApollonianLocalGlobal.medium_poisson_square_le}
+\leanok
+\uses{node-poisson,node-medium,node-tailbound,node-arc}
+For $2wQ_0^2\le1$ the multiplier has norm at most one. For a fixed divisor $u$ and modulus $c$, a frequency box of radius $ku$ suffices for the tail estimate when $k$ bounds the normalized coefficients including the support radius and $Yc\le Xk$, $Y\ge1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Farey separation leaves at most one positive tent. Apply Cauchy in the divisor, reindex the numerators by units and sum the retained square before taking absolute values. The scaled frequency spacing is $x=X/(uq_0)$. On $|\beta|TXc\le1$ the omitted series per word costs at most $Z u^{-2}X^2 Y^{-N}x^{-3}$. Use twice each squared norm for the retained sum and the remainder.
+\end{proof}
+
+\begin{theorem}[Medium arc estimate]\label{node-mediumarc}
+\lean{Kontorovich.ApollonianLocalGlobal.minor_weight_envelope, Kontorovich.ApollonianLocalGlobal.medium_envelope_integral, Kontorovich.ApollonianLocalGlobal.WordShell.medium_numerators, Kontorovich.ApollonianLocalGlobal.WordShell.medium_integral, Kontorovich.ApollonianLocalGlobal.medium_cost, Kontorovich.ApollonianLocalGlobal.WordShell.medium_divisor_arc, Kontorovich.ApollonianLocalGlobal.WordShell.medium_arc, Kontorovich.ApollonianLocalGlobal.medium_blocks, Kontorovich.ApollonianLocalGlobal.medium_block_energy, Kontorovich.ApollonianLocalGlobal.WordShell.medium_range}
+\leanok
+\uses{node-offset,node-fresnel,node-partners}
+For BK Lemma 8.1 the finite frequency estimate allows any frequency set. On the block used here the proof takes $[-ku,ku]^2$, retains $c^\epsilon$ and estimates the remaining frequencies separately. For $F\ge TX$ let $W_c$ sum the numerator of BK (8.4) over the retained word pairs, $V$ count the words, and $s$ be their common normalization. With the preceding cutoff, the arc energy at $c$ is bounded by
+\[s^2 U^2\left(A(2k+1)^4\frac{X^2}T U^4 c^{\epsilon-5/4} W_c+
+\frac4F\left(\frac{VZU c^3}{XY^N}\right)^2\right).\]
+\end{theorem}
+\begin{proof}
+\leanok
+For the lattice cutoff, bound each squared weight by $2(LX^2/u^2)^2/(1+(X^2T\beta)^2)$. Integrate on the line for this term and over the arc for the constant error. Use $c/q_0\le u^2$ and $(2ku+1)^2\le(2k+1)^2u^2$. Take common constants for both parities. The first term retains the subpower from the paired estimate. For $L\le2^nQ_0$, use at most $n$ dyadic blocks ending at $L$. In each bound $c^\epsilon$ and $c^3$ by the endpoint powers, sum the arithmetic weights and multiply the tail by the block length. This gives the explicit quantity \texttt{mediumBlockCost}.
+\end{proof}
+
+\begin{theorem}[Unequal dual values]\label{node-largedual}
+\lean{Kontorovich.ApollonianLocalGlobal.large_dual_modulus_sum, Kontorovich.ApollonianLocalGlobal.large_dual_value_le}
+\leanok
+\uses{node-dual}
+For two primitive forms of the same nonzero bend $a$ and fixed frequencies with scaled dual difference $D\ne0$, the sum of absolute paired sums over any subset of $[Q,2Q)$ is $\ll u^{10} Q^{-1/8}\tau(a^2)|D|^{1/2}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Use BK (5.33) with the reduced conductor, then sum $\gcd(c,a^2)$ over the full interval. In a box of radius $R$ with coefficient bound $B$ the two scaled dual values give $|D|\le18BR^2$. The collision case is separate.
+\end{proof}
+
+\begin{theorem}[Three arithmetic cases]\label{node-largecases}
+\lean{Kontorovich.ApollonianLocalGlobal.large_unequal_modulus_sum, Kontorovich.ApollonianLocalGlobal.large_weighted_gcd_sum_le, Kontorovich.ApollonianLocalGlobal.large_equal_bend_modulus_sum, Kontorovich.ApollonianLocalGlobal.large_block_cases}
+\leanok
+\uses{node-largedual,node-medium}
+Average each pair over any subset of $[Q,2Q)$. For unequal bends use the medium divisor argument with $H=\gcd(a,b)$. For equal bends use the extra dual saving unless the scaled values coincide. On coincidences the sum costs at most $32u^2\tau(a^2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+For $g=\gcd(u^2,c)$ keep $\varphi(c)$ in the trivial paired estimate, and use $g\varphi(c)\le c\varphi(g)$. For $d\mid\gcd(c/g,a^2)$ count multiples of $gd$. Summing $\varphi(g)$ over divisors of $u^2$ gives exactly $u^2$. This avoids a further conductor loss.
+\end{proof}
+
+\begin{theorem}[Indexed dual collisions]\label{node-largeindex}
+\lean{Kontorovich.ApollonianLocalGlobal.largeFrequency_injective, Kontorovich.ApollonianLocalGlobal.largeFrequency_eval, Kontorovich.ApollonianLocalGlobal.WordShell.large_collision_count, Kontorovich.ApollonianLocalGlobal.WordShell.large_budget, Kontorovich.ApollonianLocalGlobal.WordShell.large_block_mass}
+\leanok
+\uses{node-largecases,node-mult}
+Map $(n,m)$ to $(sm,-n)$ with $s=1$ for even $u$ and $2$ otherwise. On the frequency square of radius $M$ use the open square of radius $2M+1$ for BK Proposition 5.14.
+\end{theorem}
+\begin{proof}
+\leanok
+The map is injective over the integers and the scaled dual is the original form evaluated there. Sum over the exact bend fibre, keeping the zero frequency. Charge the noncollision upper bound on the whole square and add the coincidence cost on the filtered set. This preserves the first-list size and second-vector fibre cap.
+\end{proof}
+
+\begin{theorem}[Large denominator energy]\label{node-largearcs}
+\lean{Kontorovich.ApollonianLocalGlobal.large_poisson_square_le, Kontorovich.ApollonianLocalGlobal.large_weight_trivial, Kontorovich.ApollonianLocalGlobal.WordShell.large_numerators, Kontorovich.ApollonianLocalGlobal.WordShell.large_divisor_arc, Kontorovich.ApollonianLocalGlobal.WordShell.large_block_divisor, Kontorovich.ApollonianLocalGlobal.WordShell.large_range}
+\leanok
+\uses{node-largeindex,node-offset}
+The sum starts at the second cutoff, denoted here by $q$. For $F+1\le 2^n q$ and uniform per-divisor block bound $E$, the energy over $[q,F]$ is at most $n s^2U^2 E$ for common normalization $s$.
+\end{theorem}
+\begin{proof}
+\leanok
+Use integer Poisson frequencies to keep both sides of zero in BK (9.2). Choose $M$ separately for each $Q,u$ so $M\ge uJ$ and $XM\ge2YuQ$, with $J$ the normalized coefficient bound. Use $\|\chi\|_1 X^2/u^2$ and the real arc length $2/(cF)$. Sum the three arithmetic cases and the explicit omitted tail to obtain \texttt{largeDivisorCost}. The bound by the integral of the absolute amplitude suffices throughout this range. Apply Cauchy in the divisor and cover by truncated dyadic blocks.
+\end{proof}
+
+\begin{theorem}[Second-word fibres after the cut]\label{node-fibres}
+\lean{Kontorovich.ApollonianLocalGlobal.bendPair_time_bound, Kontorovich.ApollonianLocalGlobal.bend_relative_total, Kontorovich.ApollonianLocalGlobal.bendProbe_separates, Kontorovich.ApollonianLocalGlobal.bend_fibre_bound, Kontorovich.ApollonianLocalGlobal.WordShell.active_box, Kontorovich.ApollonianLocalGlobal.WordShell.active_fibre}
+\leanok
+\uses{node-word}
+Assume distinct second actions. Bound the first output row by $A$, and the second action's total on $\mathbf1$ in absolute value and on the four null probes by $B$. Suppose $400AB\le KT$ and $K$ bounds the seed total and the absolute pairings of the seed with the probes. On surviving second words the maximum fibre is at most $(6K^2+1)^{16}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $t(x)=\sum x_i$ and $[x,y]=t(x)t(y)-2x\cdot y$. The cut implies $B\le Kt(gv)$ for each active second action $g$ on the seed $v$. Fix $gv=g'v$, put $s=t(gv)$, $z=g^{-1}(\mathbf1+s gv)$ and $y=g^{-1}g'p$ for a probe $p$. Invariance gives $[z,z]=8+4s^2$, $|t(z)|\le2Ks$, $|[z,y]|\le3Ks$. Cauchy gives $[z,z]t(y)\le2t(z)[z,y]$, hence each coordinate of $y$ has absolute value at most $3K^2$. The four probes $e_1+e_2,e_1+e_3,e_1+e_4,e_2+e_3$ determine the relative action. Deleting inactive words preserves the list of retained pairs.
+\end{proof}
+
+\begin{theorem}[Heights of active forms]\label{node-formheight}
+\lean{Kontorovich.ApollonianLocalGlobal.spinShell_form_bounds, Kontorovich.ApollonianLocalGlobal.frame_form_height, Kontorovich.ApollonianLocalGlobal.spinShell_quad_height, Kontorovich.ApollonianLocalGlobal.mediumBlockCost_mono_card, Kontorovich.ApollonianLocalGlobal.largeDivisorCost_mono_card, Kontorovich.ApollonianLocalGlobal.WordShell.indices_le_product}
+\leanok
+\uses{node-spinheight,node-spinlist}
+For $Y_1 Y_2\le CT$, one cutoff $\lceil JT\rceil$ suffices for the bends and coefficients in all three ranges.
+\end{theorem}
+\begin{proof}
+\leanok
+Submultiplicativity of the Frobenius norm bounds the transformed coordinates by $24\|X(v_0)\|_1 CT$. Use ellipticity and the strict bend cutoff. The block costs increase with their list sizes, so substitute upper bounds for the ordered pairs and first indices separately.
+\end{proof}

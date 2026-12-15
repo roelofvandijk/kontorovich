@@ -1,0 +1,57 @@
+module
+
+/- Full development, including the estimates, worked example and paper corrections. -/
+public import Kontorovich.ApollonianLocalGlobal.NumberedEstimates
+public import Kontorovich.ApollonianLocalGlobal.PackingExample
+public import Kontorovich.ApollonianLocalGlobal.PackingTheorem
+public import Kontorovich.ApollonianLocalGlobal.PackingEffective
+public import Kontorovich.ApollonianLocalGlobal.PaperCorrections
+public import Kontorovich.ApollonianLocalGlobal.CollisionAssemblyClasses
+public import Kontorovich.ApollonianLocalGlobal.SpinDirectionNet
+public import Kontorovich.ApollonianLocalGlobal.Mod24
+public import Kontorovich.ApollonianLocalGlobal.GeometryDisjoint
+public import Kontorovich.ApollonianLocalGlobal.CollisionAssemblyLoss
+public import Kontorovich.ApollonianLocalGlobal.SpinCapOverlap
+public import Kontorovich.ApollonianLocalGlobal.SpinCartan
+public import Kontorovich.ApollonianLocalGlobal.SpinNetSelect
+public import Kontorovich.ApollonianLocalGlobal.TrivialSpinHom
+public import Kontorovich.ApollonianLocalGlobal.BoundaryCap
+public import Kontorovich.ApollonianLocalGlobal.BoundaryOrbit
+public import Kontorovich.ApollonianLocalGlobal.BoundaryProjector
+public import Kontorovich.ApollonianLocalGlobal.GapGroundFibre
+public import Kontorovich.ApollonianLocalGlobal.GapGroundIntegral
+public import Kontorovich.ApollonianLocalGlobal.GroundNormalization
+public import Kontorovich.ApollonianLocalGlobal.OrbitAverage
+public import Kontorovich.ApollonianLocalGlobal.OrbitalPair
+public import Kontorovich.ApollonianLocalGlobal.PSAutomorphy
+public import Kontorovich.ApollonianLocalGlobal.PSGround
+public import Kontorovich.ApollonianLocalGlobal.RayleighTransfer
+public import Kontorovich.ApollonianLocalGlobal.BoundaryPlane
+public import Kontorovich.ApollonianLocalGlobal.GapTubeProper
+public import Kontorovich.ApollonianLocalGlobal.GapTubeSpeed
+public import Kontorovich.ApollonianLocalGlobal.GapTubeTransfer
+public import Kontorovich.ApollonianLocalGlobal.GapTubeWeights
+public import Kontorovich.ApollonianLocalGlobal.H3CoverTransfer
+public import Kontorovich.ApollonianLocalGlobal.H3EndTranslate
+public import Kontorovich.ApollonianLocalGlobal.H3Sullivan
+public import Kontorovich.ApollonianLocalGlobal.RayleighCoreCorrection
+public import Kontorovich.ApollonianLocalGlobal.RayleighHilbert
+public import Kontorovich.ApollonianLocalGlobal.RayleighScalarLift
+public import Kontorovich.ApollonianLocalGlobal.RayleighSupport
+public import Kontorovich.ApollonianLocalGlobal.H3ConeIntegral
+public import Kontorovich.ApollonianLocalGlobal.H3ConePair
+public import Kontorovich.ApollonianLocalGlobal.H3ConeSeparation
+public import Kontorovich.ApollonianLocalGlobal.H3HeightScale
+public import Kontorovich.ApollonianLocalGlobal.H3Normalizer
+public import Kontorovich.ApollonianLocalGlobal.H3Perm
+public import Kontorovich.ApollonianLocalGlobal.H3PermChamber
+public import Kontorovich.ApollonianLocalGlobal.H3SupportCone
+
+public import Kontorovich.ApollonianLocalGlobal.BisectorCountMain
+public import Kontorovich.ApollonianLocalGlobal.BisectorSharp
+public import Kontorovich.ApollonianLocalGlobal.BisectorRadial
+public import Kontorovich.ApollonianLocalGlobal.MixingDecay
+public import Kontorovich.ApollonianLocalGlobal.EffectiveSmooth
+public import Kontorovich.ApollonianLocalGlobal.EffectiveExpansion
+public import Kontorovich.ApollonianLocalGlobal.EffectiveGap
+public import Kontorovich.ApollonianLocalGlobal.EffectiveBisector

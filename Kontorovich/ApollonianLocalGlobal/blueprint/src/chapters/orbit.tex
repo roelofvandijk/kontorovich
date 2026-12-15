@@ -1,0 +1,74 @@
+\chapter{Descartes orbits and admissibility}\label{chap-orbit}
+
+The arithmetic model for Bourgain--Kontorovich starts with a labelled primitive
+integral Descartes configuration. The final chapter identifies its bends with the geometric packing and gives the quantitative form of BK Theorem 1.2.
+
+\begin{definition}[Integral seed and bend set]\label{node-seed}
+\lean{Kontorovich.ApollonianLocalGlobal.Seed, Kontorovich.ApollonianLocalGlobal.bends, Kontorovich.ApollonianLocalGlobal.admissible, Kontorovich.ApollonianLocalGlobal.exceptions}
+\leanok
+A seed is a vector $s\in\Z^4$ with positive sum and relatively prime
+coordinates on the cone
+\[
+  D(v)=2\sum_{i=0}^3 v_i^2-\left(\sum_{i=0}^3v_i\right)^2=0.
+\]
+Let $S_i$ replace the $i$th coordinate by $2\sum_\ell v_\ell-3v_i$.
+The set $B_s$ comprises the coordinates of $S_ws$ for all reflection words
+$w$. A natural number $n$ is admissible for $B\subseteq\Z$ when for every
+$q\geq 1$ some $b\in B$ satisfies $b\equiv n\bmod q$.
+Write $X_s(N)$ for the distinct admissible positive integers up to $N$
+outside $B_s$.
+\end{definition}
+
+\begin{lemma}[Reflection invariants]\label{node-reflection}
+\lean{Kontorovich.ApollonianLocalGlobal.reflect_twice, Kontorovich.ApollonianLocalGlobal.orbit_cone, Kontorovich.ApollonianLocalGlobal.orbit_parity}
+\leanok
+\uses{node-seed}
+Each $S_i$ is an involution. Every word preserves $D(v)$ and
+the parity of every coordinate.
+\end{lemma}
+\begin{proof}
+\leanok
+Expand the changed coordinate in $D$ and apply the one-step
+identities successively. The change in that coordinate is even.
+\end{proof}
+
+\begin{lemma}[One label for all moduli]\label{node-labels}
+\lean{Kontorovich.ApollonianLocalGlobal.admissible_fixed_label, Kontorovich.ApollonianLocalGlobal.count_le_label_losses}
+\leanok
+\uses{node-seed}
+For each admissible $n$ there is a label $j$ such that for every $q\geq 1$
+an even word has $j$th bend congruent to $n$ modulo $q$.
+\end{lemma}
+\begin{proof}
+\leanok
+An odd witness can be made even by appending a reflection at a different
+label. If all four labels fail the assertion, multiply four witnessing
+moduli. A representation at the product contradicts the failure at its
+own output label. Thus, writing $B_{s,j}$ for the $j$th bends of even
+words, the four admissible sets cover all admissible targets.
+\end{proof}
+
+\begin{lemma}[The shifted binary form]\label{node-forms}
+\lean{Kontorovich.ApollonianLocalGlobal.form_discrim, Kontorovich.ApollonianLocalGlobal.frame_form_primitive, Kontorovich.ApollonianLocalGlobal.shifted_mem}
+\leanok
+\uses{node-reflection}
+For a permuted orbit vector $v=(a,b,c,d)$ let
+\[
+ A=a+b,\qquad 2B=a+b-c+d,\qquad C=a+d,\qquad
+ F_v(u,y)=Au^2+2Buy+Cy^2.
+\]
+Then $B\in\Z$, $AC-B^2=a^2$, and $\gcd(A,B,C)=1$.
+If $\gcd(2x,y)=1$, then $F_v(2x,y)-a\in B_s$.
+\end{lemma}
+\begin{proof}
+\leanok
+The cone equation makes the coordinate sum even and gives the
+discriminant relation. A prime dividing all three matrix entries
+then divides $a$ and each of $b,c,d$. The inverse reflections carry
+this common divisor back to the seed. For representation, pairs of
+reflections implement the four shears $(u,y)\mapsto(u\pm2y,y)$ and
+$(u,y)\mapsto(u,y\pm2u)$ while preserving the shifted value. Starting
+at $(2x,y)$, coprimality forces odd $y$, so the larger absolute
+coordinate can be reduced until $(0,\pm1)$. The shifted value there
+is the fourth bend of the transformed vector.
+\end{proof}

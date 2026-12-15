@@ -1,0 +1,8 @@
+#!/bin/sh
+for path in "$1" "$1.tex"; do
+  if [ -f "$path" ]; then
+    printf '%s\n' "$path"
+    exit 0
+  fi
+done
+exit 1

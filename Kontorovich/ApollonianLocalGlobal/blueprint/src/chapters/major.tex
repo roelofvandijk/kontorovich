@@ -1,0 +1,240 @@
+\chapter{Major arcs and local densities}\label{chap-major}
+
+\begin{lemma}[Primitive-pair change of variables]\label{node-average}
+\lean{Kontorovich.ApollonianLocalGlobal.sum_evenRingOrbit_primitive, Kontorovich.ApollonianLocalGlobal.shifted_slice_card_eq_pos, Kontorovich.ApollonianLocalGlobal.sum_primitiveCone}
+\leanok
+\uses{node-labels,node-forms}
+For every positive $q$ and $\gcd(2x,y)=1$, the distribution of
+$F_v(2x,y)-v_0$ on the even-word orbit modulo $q$ is the distribution
+of $v_3$. Thus the shifted slice at a target admissible for the chosen
+output label has positive cardinality. A separate involution gives a
+coordinate-sum identity for all pairs on the full primitive cone.
+\end{lemma}
+\begin{proof}
+\leanok
+Reindex the sum by the reflection pairs at each shear in the descent to
+$(0,\pm1)$. The orbit is stable under every such pair, including at the bad
+primes, and a label witness gives the nonempty slice.
+For the full primitive cone the independent linear involution preserves
+the cone form and the trivial scalar annihilator condition.
+\end{proof}
+
+\begin{lemma}[Orbit averages and Ramanujan weights]\label{node-ramanujan}
+\lean{Kontorovich.ApollonianLocalGlobal.orbit_average_project, Kontorovich.ApollonianLocalGlobal.localRamanujan_prime_pow_succ_int, Kontorovich.ApollonianLocalGlobal.abs_localRamanujan_intCast_le_gcd}
+\leanok
+\uses{node-average}
+When $d\mid Q$, a test on the orbit modulo $d$ has the same normalized
+average after pullback to the orbit modulo $Q$. For $m\in\Z$ and prime $p$,
+\[
+ c_{p^{k+1}}(m)
+   =p^{k+1}\one_{p^{k+1}\mid m}-p^k\one_{p^k\mid m},
+ \qquad |c_q(m)|\leq \gcd(q,m).
+\]
+Here $c_q(m)$ is the real part of the sum of $\e^{2\pi iam/q}$
+over units $a$ modulo $q$.
+\end{lemma}
+\begin{proof}
+\leanok
+Reduction commutes with the reflection action. Transitivity makes all
+fibres of the induced surjection equinumerous. Match the real weight to
+the integer Ramanujan sum. The prime-power evaluation gives the consecutive
+divisibility terms and multiplicativity propagates the gcd bound.
+\end{proof}
+
+\begin{lemma}[Finite density and Euler factors]\label{node-density}
+\lean{Kontorovich.ApollonianLocalGlobal.sum_orbitTerm_divisors, Kontorovich.ApollonianLocalGlobal.partialEulerFactor, Kontorovich.ApollonianLocalGlobal.orbitTerm_prime_power, Kontorovich.ApollonianLocalGlobal.coordinateSeries_approx}
+\leanok
+\uses{node-ramanujan}
+Write $a_d(n)$ for the normalized orbit average of $c_d(v_3-n)$ and
+$\rho_N(n)=N\#\{v\in\orb_N:v_3=n\bmod N\}/|\orb_N|$. Then
+\[
+  \sum_{d\mid N}a_d(n)=\rho_N(n),\qquad
+  \sum_{i=0}^k a_{p^i}(n)=\rho_{p^k}(n),\qquad
+  a_{p^{k+1}}(n)=\rho_{p^{k+1}}(n)-\rho_{p^k}(n).
+\]
+The partial Euler factor is positive at each admissible label. When every
+$d<Q_0$ divides $N$, the difference between $\rho_N(n)$ and the truncated
+coordinate series is bounded by the sum of $|a_d(n)|$ on the omitted divisors.
+\end{lemma}
+\begin{proof}
+\leanok
+Pull all averages back to a common orbit, then use
+$\sum_{d\mid N}c_d(m)=N\one_{N\mid m}$ inside it. For a prime power, subtract the identity at the preceding power. The coefficient is the difference of the two densities and vanishes when they agree. These identities implement the local
+factor of BK \S6 without assuming independence between distinct primes.
+\end{proof}
+
+\begin{lemma}[Real-kernel mass]\label{node-real}
+\lean{Kontorovich.ApollonianLocalGlobal.realKernel_nonneg, Kontorovich.ApollonianLocalGlobal.sum_realKernel_le, Kontorovich.ApollonianLocalGlobal.realKernel_gt_two_fifths, Kontorovich.ApollonianLocalGlobal.BoxEnsemble.real_mass_lower}
+\leanok
+\uses{node-window}
+For $0<w\leq1$ let $K_w(m)=w(\sin(\pi wm)/(\pi wm))^2$,
+using $K_w(0)=w$. Then $K_w\geq0$ and for any finite target set $A$
+and any integer $v$, $\sum_{n\in A} K_w(v-n)\leq16$.
+On the real window $|wm|\leq 1/2$, the kernel exceeds $2w/5$.
+The real mass over primitive pairs is therefore at least $w/4$ times
+the total primitive row weight in this window.
+\end{lemma}
+\begin{proof}
+\leanok
+Bound the kernel by a telescoping difference of a bounded primitive on the
+arithmetic progression of step $w$. Nonnegativity extends the bound from
+the containing interval to an arbitrary finite subset. On the central window use the concavity
+bound for sine. Away from zero the absolute sinc is at least $2/\pi>7/11$,
+and $(7/11)^2>2/5$. At zero the sinc equals one. The sum over primitive rows
+uses the weaker bound $w/4$.
+\end{proof}
+
+\begin{lemma}[Primitive separation and major comparison]\label{node-major}
+\lean{Kontorovich.ApollonianLocalGlobal.pairSeries_eq_coordinateSeries, Kontorovich.ApollonianLocalGlobal.BoxEnsemble.separate_main, Kontorovich.ApollonianLocalGlobal.BoxEnsemble.real_mass, Kontorovich.ApollonianLocalGlobal.BoxEnsemble.compare, Kontorovich.ApollonianLocalGlobal.majorAtPair_cosets, Kontorovich.ApollonianLocalGlobal.coset_discrepancy_le}
+\leanok
+\uses{node-average,node-real,node-box}
+On primitive pairs the pair series equals the common coordinate series.
+Suppose the absolute pair series is bounded by $H$ on all pairs and
+the pairwise $L^1$ major approximation error is at most $\epsilon$.
+Then each grouped major term has target $L^1$ norm at most
+$\epsilon+16H m$, where $m$ is the word mass. On primitive pairs the
+major shortfall is bounded by the shortfall of the separated main term
+plus $\#\{\text{primitive pairs}\}\epsilon$.
+For even word rows, the grouped major sum splits exactly over the
+residue orbit. An error at most $\Delta$ per orbit vector and
+modulus in the real-kernel coset mass yields discrepancy at most
+$Q_0^6\Delta$ for a fixed pair and target.
+\end{lemma}
+\begin{proof}
+\leanok
+Choose the local Ramanujan weight as the test in the primitive averaging
+identity and sum over moduli. Factor it out only on the primitive set.
+Use the triangle inequality for the per-pair comparison and the uniform
+real-kernel mass for the remaining sum, including nonprimitive pairs. Expand the major kernel and regroup the
+rows by their residue vector. The discrepancy bound uses at most $Q_0$
+moduli, $Q_0^4$ vectors per orbit, and Ramanujan weights of size at most
+$Q_0$.
+\end{proof}
+
+\begin{theorem}[Uniform local bounds]\label{node-local}
+\lean{Kontorovich.ApollonianLocalGlobal.localOrbit_crt, Kontorovich.ApollonianLocalGlobal.localOrbit_eq_primitiveCone, Kontorovich.ApollonianLocalGlobal.orbitTerm_odd_high, Kontorovich.ApollonianLocalGlobal.orbitTerm_dyadic_high, Kontorovich.ApollonianLocalGlobal.local_shell_estimates}
+\leanok
+\uses{node-density}
+Write $R=(2^k)^\eta$, $\eta>0$. For sufficiently large $k$, $0<n<2^{k+1}$ admissible at the chosen label, and $Q\geq R^4$, every spatial pair has truncated series of absolute value at most $R$. The coordinate density at any positive modulus is at least $2/R$ and the Rankin tail is at most $1/R$.
+\end{theorem}
+\begin{proof}
+\leanok
+Choose powers of reflection pairs by CRT. Shears give the full primitive cone at primes at least five. Translation of the final digit makes the coefficients vanish beyond the first odd prime power and beyond eight at two. The proof uses the density modulo $Q!$ in place of the infinite singular series in BK (6.8). Weighting the omitted divisors by their square roots gives a lower bound $1/R$ for the truncated series.
+\end{proof}
+
+\begin{theorem}[Weighted discrepancy]\label{node-coset}
+\lean{Kontorovich.ApollonianLocalGlobal.cosetMass_of_discrepancy, Kontorovich.ApollonianLocalGlobal.WordShell.discrepancy_eq, Kontorovich.ApollonianLocalGlobal.WordShell.cosetMass_of_rightSum, Kontorovich.ApollonianLocalGlobal.coset_discrepancy_le}
+\leanok
+\uses{node-major,node-tent}
+For $0<w\leq1/2$, a second-factor discrepancy at most $\Delta$ for every first word and every frequency on the tent costs at most $w|I|\Delta$ per target and vector. The grouped major error at a pair costs at most $Q^6$ times this bound.
+\end{theorem}
+\begin{proof}
+\leanok
+Expand the list by first index and integrate the signed difference against the tent. Its mass is exactly $w$. The bend cutoff stays inside the second sum.
+\end{proof}
+
+\begin{theorem}[Inner real window]\label{node-rectangle}
+\lean{Kontorovich.ApollonianLocalGlobal.WordShell.innerMass_eq, Kontorovich.ApollonianLocalGlobal.WordShell.normalized_innerMass, Kontorovich.ApollonianLocalGlobal.primitive_rectangle_lower, Kontorovich.ApollonianLocalGlobal.WordShell.normalized_innerMass_of_rectangle}
+\leanok
+\uses{node-real}
+Let $a,b$ be nonnegative integers and $X,Y,U$ positive integers. In $(a,a+X]\times(b,b+Y]$ the number of pairs with $\gcd(2x,y)=1$ is at least
+\[
+  \frac{XY}{18}-\bigl(2X+U(2X+2Y+4)\bigr)-\frac{4(a+X)(b+Y)}{U}.
+\]
+If the boundary error $2X+U(2X+2Y+4)$ and the large-divisor error $4(a+X)(b+Y)/U$ are each at most $XY/72$, at least $XY/36$ pairs remain. A lower bound $H$ for the strict count on this rectangle, spatial weight at least $b_0\geq0$, and word weight $\lambda$ give inner mass at least $XYb_0\lambda H/36$.
+\end{theorem}
+\begin{proof}
+\leanok
+Remove even second coordinates, then sum over small common divisors and use the truncation bound on the tail. With $w=K/(2L)$ the strict radius $L/K$ lies inside the closed central interval. Reindex by spatial pair without losing repeated words.
+\end{proof}
+
+\begin{theorem}[Smooth product and primitive core]\label{node-cutoff}
+\lean{Kontorovich.ApollonianLocalGlobal.bkWeightedUpsilon_eq, Kontorovich.ApollonianLocalGlobal.bkWeightedUpsilon_one, Kontorovich.ApollonianLocalGlobal.bkWeightedUpsilon_support, Kontorovich.ApollonianLocalGlobal.bkCutoff_contDiff, Kontorovich.ApollonianLocalGlobal.bkCutoff_tsupport_subset, Kontorovich.ApollonianLocalGlobal.bkCutoff_hasCompactSupport, Kontorovich.ApollonianLocalGlobal.minorGrid_mem, Kontorovich.ApollonianLocalGlobal.minorGrid_support, Kontorovich.ApollonianLocalGlobal.bkSpatialBox_grid, Kontorovich.ApollonianLocalGlobal.exists_interior_primitive_pairs, Kontorovich.ApollonianLocalGlobal.bkSpatialBox_core}
+\leanok
+\uses{node-rectangle}
+Let $B$ be a smooth bump supported on $[1,2]$, equal to one on $[5/4,7/4]$. With $M=\int B>0$, the cutoff $\Upsilon=B/M$ has unit integral as in BK (3.5). The spatial weight is $M^2\Upsilon(2x/X)\Upsilon(y/X)=B(2x/X)B(y/X)$. The two parity pullbacks of the product have support in the closed ball of radius three. For $X\ge10^8$ there are at least $X^2/10000$ primitive pairs on the plateau.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the rectangle bound with offsets $\lfloor5X/8\rfloor,\lfloor5X/4\rfloor$, lengths $\lfloor X/4\rfloor,\lfloor X/2\rfloor$ and divisor cutoff $16384$. For each divisor invert the lattice parametrization on the support. The first grid coordinate is always even. Vanishing off the box then gives the exact spatial weights.
+\end{proof}
+
+\begin{theorem}[Inner count from spherical sectors]\label{node-cellcount}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_inner_packing, Kontorovich.ApollonianLocalGlobal.spinQuad_embed, Kontorovich.ApollonianLocalGlobal.spin_cell_value, Kontorovich.ApollonianLocalGlobal.spin_inner_window}
+\leanok
+\uses{node-spinheight,node-spectral-caps}
+Assume the base Cartan and measure hypotheses and common cap boundary constants. Use disjoint cells tagged by first word. The second list must represent every point in each cell up to sign. If the cells satisfy the bend cut and the strict value window, then
+\[2\,\#\mathrm{hits}\ \ge\ c\sum_i m_i(b_i^\delta-a_i^\delta)-B\sum_i(b_i^\theta+a_i^\theta),\]
+where $m_i$ is the product of the two cap masses and normalized twist length.
+\end{theorem}
+\begin{proof}
+\leanok
+Count points in each half-open radial interval by subtracting ball counts. The signed second lifts give at most two points per word pair. Decode the spin matrix of the product to obtain precisely the shift in BK (2.12). The constants are chosen before the cells. The real-window construction supplies these cells.
+\end{proof}
+
+\begin{theorem}[Radial gain]\label{node-radialgain}
+\lean{Kontorovich.ApollonianLocalGlobal.inner_radial_gain, Kontorovich.ApollonianLocalGlobal.inner_cell_budget}
+\leanok
+
+For $R\le a$, $a+R/K\le b\le2R$ and $\delta>1$ the radial gain is at least $R^\delta/K$. Each error costs at most $2(2R)^\theta$ for $\theta\ge0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Factor out the increasing function $x^{\delta-1}$ at the lower endpoint and multiply by the interval length. Sum with the nonnegative angular weights.
+\end{proof}
+
+\begin{theorem}[Angular mass and radial width]\label{node-angular}
+\lean{Kontorovich.ApollonianLocalGlobal.inner_angular_count, Kontorovich.ApollonianLocalGlobal.inner_mass_scale}
+\leanok
+\uses{node-radialgain}
+For radial lengths at least $Y/(FK)$ and angular mass at least $\Omega$, a total error at most half the main lower bound leaves $c\Omega Y^\delta/(4FK)$ after counting signs.
+\end{theorem}
+\begin{proof}
+\leanok
+Sum the radial inequality with the angular weights. Bound the total error by twice the upper endpoint power times the cell count and the error constant. In the plateau bound the factor $K$ cancels.
+\end{proof}
+
+\begin{theorem}[Disjoint angular packing]\label{node-packing}
+\lean{Kontorovich.ApollonianLocalGlobal.exists_weighted_separated_finset, Kontorovich.ApollonianLocalGlobal.bisector_four_radius_neighborhood_card, Kontorovich.ApollonianLocalGlobal.exists_spin_net_packing, Kontorovich.ApollonianLocalGlobal.exists_spin_net_product}
+\leanok
+\uses{node-capnet}
+Inside a cap of radius $R\ge10r$ select disjoint caps of radii in $[r,2r]$ with total mass at least $1/4913$ of the half-radius mass.
+\end{theorem}
+\begin{proof}
+\leanok
+Delete the neighbors of a largest remaining weight. Ambient volume bounds a neighborhood by $17^3$. Take the product in both directions and tag it by the first index. Distinct indices remain distinct even if products coincide.
+\end{proof}
+
+\begin{theorem}[Leading form and radial window]\label{node-slopes}
+\lean{Kontorovich.ApollonianLocalGlobal.exists_spin_seed_pole, Kontorovich.ApollonianLocalGlobal.spin_double_pole, Kontorovich.ApollonianLocalGlobal.spin_inner_quad_approx, Kontorovich.ApollonianLocalGlobal.spin_inner_value_approx, Kontorovich.ApollonianLocalGlobal.spin_double_quad_signed, Kontorovich.ApollonianLocalGlobal.spin_leading_line_norm_le, Kontorovich.ApollonianLocalGlobal.spin_double_quad_approx, Kontorovich.ApollonianLocalGlobal.spin_double_quad_continuous, Kontorovich.ApollonianLocalGlobal.spin_double_quad_near, Kontorovich.ApollonianLocalGlobal.spin_slope_range, Kontorovich.ApollonianLocalGlobal.spin_slope_perturb, Kontorovich.ApollonianLocalGlobal.spin_inner_errors, Kontorovich.ApollonianLocalGlobal.spin_shell_bounds, Kontorovich.ApollonianLocalGlobal.spin_radial_window, Kontorovich.ApollonianLocalGlobal.spin_inner_interval, Kontorovich.ApollonianLocalGlobal.spin_inner_cells}
+\leanok
+\uses{node-rankone,node-cusps,node-packing}
+For some $C\ge1/9$ the double leading quad is $C(1,0,1,0)$ in frame coordinates. Set $CTX^2=0.081(2N)$. A first height interval of relative length at least $10^{-4}$ permits a second interval of length $Y_2/(80000K)$ inside the strict window.
+\end{theorem}
+\begin{proof}
+\leanok
+One seed diagonal entry is at least one. Match the middle projectors and freeze the leading directions. For normalized spatial coordinates in $[5/4,7/4]$ the leading slope divided by $N$ lies between $0.505$ and $0.993$. Move the first radial factor inside $(1,2)$ and start the second interval at the target divided by the perturbed slope. The errors preserve the strict bend and value tests.
+\end{proof}
+
+\begin{theorem}[Real mass in BK Lemma 5.4]\label{node-innerwindow}
+\lean{Kontorovich.ApollonianLocalGlobal.SpinList.indices_of_subset_band, Kontorovich.ApollonianLocalGlobal.spinFirstBand_count, Kontorovich.ApollonianLocalGlobal.shell_window_data}
+\leanok
+\uses{node-slopes,node-cellcount,node-angular,node-bandcount,node-spectral-caps}
+Disjoint cells have angular mass at least $mY_1^\delta$ and number at most $PY_1^\delta K^6$ for fixed positive $m,P$.
+\end{theorem}
+\begin{proof}
+\leanok
+Count the first factor in fixed caps and the selected subannulus, allowing both signs. The second net has scale $1/(LK)$. Disjoint packing gives the required mass without a factor depending on $K$ in the denominator.
+\end{proof}
+
+\begin{theorem}[Admissibility modulo 24]\label{node-mod24}
+\lean{Kontorovich.ApollonianLocalGlobal.orbitDensity_pos_of_mod24, Kontorovich.ApollonianLocalGlobal.label_admissible_iff_mod24, Kontorovich.ApollonianLocalGlobal.admissible_iff_mod24}
+\leanok
+\uses{node-seed}
+An integer is admissible exactly when it occurs modulo $24$. This holds separately at each fixed label.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{node-local,node-density,node-labels}
+The witness gives the slices at $8$ and $3$. Higher digits leave the corresponding densities unchanged. All coordinate slices at primes at least five are nonempty. Multiply the positive factors and choose an even representative of the witnessing label.
+\end{proof}

@@ -1,0 +1,278 @@
+\chapter{Spectral estimates and uniform decay}\label{chap-spectral}
+Arithmetic expansion and the geometric gap give uniform decay on the ground complement. The same coefficient estimate controls angular counting.
+
+\begin{theorem}[Arithmetic expansion]\label{node-spectral-expansion}
+\lean{Kontorovich.ApollonianLocalGlobal.selberg_brooks_congruence_gap, Kontorovich.ApollonianLocalGlobal.selberg_hasCongruenceSpectralGap, Kontorovich.ApollonianLocalGlobal.exists_real_rayleigh_minimizer, Kontorovich.ApollonianLocalGlobal.exists_bessel_mode_of_minimizer, Kontorovich.ApollonianLocalGlobal.exists_poincare_data_for_mode, Kontorovich.ApollonianLocalGlobal.selberg_poincare_resolvent, Kontorovich.ApollonianLocalGlobal.norm_stdKloostermanSum_le_card_divisors, Kontorovich.ApollonianLocalGlobal.differentiableOn_kloostermanSeries_unconditional, Kontorovich.ApollonianLocalGlobal.abs_deriv_smoothTransition_le, Kontorovich.ApollonianLocalGlobal.sl2_congruence_dirichlet_gap_of_spectral_gap, Kontorovich.ApollonianLocalGlobal.sl2BrooksExplicitGap, Kontorovich.ApollonianLocalGlobal.sl2_congruence_dirichlet_gap_explicit, Kontorovich.ApollonianLocalGlobal.varju_cocycle_word_le_two, Kontorovich.ApollonianLocalGlobal.varjuReal_congruence_gap_explicit}
+\leanok
+
+For a fixed finite symmetric generating set of a subgroup of $\mathrm{SL}_2(\Z)$ containing the principal kernel $\Gamma(4)$, the congruence images have a uniform Dirichlet gap.
+\end{theorem}
+\begin{proof}
+\leanok
+A Rayleigh infimum below $3/16$ is attained by compactness on bounded
+rectangles and the cusp Hardy inequality. Testing the minimizer against
+periodized Fourier modes gives a nonzero Fourier--Bessel coefficient.
+For real $s>1$ truncate the Poincar\'e seed in logarithmic height.
+The absolute series at $s$ and $s+1$ dominate the seed and its Laplacian.
+Pass to the limit in $L^2$ and continue the resulting identity to
+$\mathrm{Re}(w)>1$. For the off-diagonal terms the Lean proof uses
+PaperLib’s Weil--Estermann bound $|S(a,b;c)|\leq\tau(c)\sqrt{\gcd(a,b,c)}\sqrt c$,
+where $\tau(c)$ counts positive divisors. The Kloosterman series is
+holomorphic for $\mathrm{Re}(w)>3/4$, contradicting the pole forced by
+the nonzero mode.
+For the comparison in BK Appendix A use lattice induction and a smoothed
+Rayleigh witness in place of Brooks's cusp surgery. Both signed models
+contain $\Gamma(4)$. The derivative of the smooth transition is bounded by
+$8$. On the subspace odd under $-I$ the Dirichlet gap is at least $1/8$.
+For the even part put $b=5c/288$, where $c$ is the scalar spectral gap,
+and $L=\max(1,576/b)$. The cusp contribution $288/L$ is at most $b/2$.
+Writing $C=16\cdot230400\cdot763^{16}\cdot300000^2$, the two bounds give
+\[
+  \min\left(\frac18,\frac{b}{2(C+16384L+1)}\right)
+\]
+for the modular generators. For $c=3/16$ the cutoff is $L=884736/5$. For the real arithmetic subgroup, six coset
+representatives give cocycle words of length at most two.
+\end{proof}
+
+
+\begin{theorem}[Square integrability for the signed group]\label{node-groundl2}
+\lean{Kontorovich.ApollonianLocalGlobal.patterson_sullivan_square_integrable, Kontorovich.ApollonianLocalGlobal.h3_core_l2, Kontorovich.ApollonianLocalGlobal.h3_simple_l2, Kontorovich.ApollonianLocalGlobal.h3_doubled_l2, Kontorovich.ApollonianLocalGlobal.h3_ps_compare, Kontorovich.ApollonianLocalGlobal.h3_normalizer_l2}
+\leanok
+
+For the signed level-one group and $1<\delta<2$, let $\nu$ be the limiting probability measure in BK (4.3). If $\nu$ satisfies the upper cap bound, its Poisson transform is square-integrable on every base fundamental domain.
+\end{theorem}
+
+\begin{proof}
+\leanok
+The covering argument proves integrability on any fundamental domain once
+a compact piece and finitely many end charts meet every orbit. The M\"obius
+Jacobian cancels the hyperbolic density when changing representatives. The
+vertical cusp chart has density $e^{-rt}$, and the integrated exponents are
+$r-2\delta$ and $2-2\delta$. In the cusp model, translation invariance and
+bounded transverse support in rank one suffice for the Poisson estimate.
+At the north cusp the signed reflection orbit gives $0\le\operatorname{Im}w\le2$
+on the finite angular limit set, hence finite mass on the width-four period
+strip for the weighted plane measure. Conformality supplies invariance under
+translation by four, and the transverse kernel estimate integrates on the
+entire line. The chamber walls put its height-above-one part in this section.
+For $0<y\le1$ and $|\operatorname{Im}w|\ge3$, the bound
+$|\operatorname{Im}\xi|\le2$ on the planar support gives distance at least one.
+Comparison to height one bounds the Poisson kernel by $(2y)^\delta$ times the
+height-one kernel. The squared transverse majorant and the integrable factor
+$y^{2\delta-3}$ give square integrability throughout this lower exterior.
+
+In the remaining box normalize each Descartes quadruple by its height.
+When all six pair sums are at least $1/100$, the pairing with a normalized
+nonnegative null direction satisfies $1-2\sum_i x_i v_i\ge 1/400$.
+The resulting bound by a constant times $y^\delta$ is square-integrable
+against hyperbolic volume on this box. A smaller pair moves to positions
+two and three by a tetrahedral permutation. Its spin lift takes that part
+outside the north box. Reindexing BK (4.3) by conjugation bounds the change
+of the transform by a constant. Translation by two handles the reflected
+half. The hyperbolic Jacobian then transfers the estimate to the quotient.
+\end{proof}
+
+\begin{theorem}[Base eigenfunction]\label{node-baseground}
+\lean{Kontorovich.ApollonianLocalGlobal.bk_counting_inputs_effective, Kontorovich.ApollonianLocalGlobal.ps_divergence_of_cap, Kontorovich.ApollonianLocalGlobal.patterson_sullivan_square_integrable, Kontorovich.ApollonianLocalGlobal.ps_l2_of_chamber_box, Kontorovich.ApollonianLocalGlobal.ps_lower_exterior, Kontorovich.ApollonianLocalGlobal.h3_vertical_poisson_bound, Kontorovich.ApollonianLocalGlobal.ps_l2_north_chamber, Kontorovich.ApollonianLocalGlobal.h3_north_full_section}
+\leanok
+
+For the level-one group and $1<\delta<2$, the Poisson transform of the
+boundary probability gives the positive unit eigenfunction of eigenvalue
+$\delta(2-\delta)$ given the orbital limit and the cap bound.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{node-spectral-boundary,node-groundl2}
+If the orbital series converged at $\delta$, the identity term would give a
+positive lower bound for limits of normalized continuous cap tests equal to
+one at its direction. The cap power bound forces those integrals to tend to
+zero as the radius shrinks. Thus weak convergence and the upper bound on cap mass imply divergence at $\delta$.
+
+The determinant pairing makes the limiting kernel the Poisson kernel.
+Reindexing the orbital sums by left multiplication yields invariance of the
+transform of the same probability measure as in BK (4.3). Differentiating under the integral
+gives eigenvalue $\delta(2-\delta)$. Combine the lower box integral with the
+upper and lower exterior integrals and transfer to the base
+fundamental domain for normalization.
+\end{proof}
+
+
+\begin{theorem}[BK Theorem A.1]\label{node-effective-expansion}
+\lean{Kontorovich.ApollonianLocalGlobal.varjuExplicitGap, Kontorovich.ApollonianLocalGlobal.varjuExplicitGap_ge, Kontorovich.ApollonianLocalGlobal.varju_theorem_A1_effective}
+\leanok
+\uses{node-gap,node-spectral-expansion,node-crt}
+The Dirichlet gap of the signed congruence quotient is at least $3^{-220}$ at every level.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $b$ be the explicit gap for the standard modular generators. The six coset representatives and the cocycle bound give $b/256$ for each arithmetic subgroup. The generating set has at most twelve distinct images. BK Lemma A.3 gives $10^{13}$ alternating pairs, so BK Lemma A.2 applies with $k=2\cdot10^{13}$. The resulting gap is at least $b/(256\cdot12\cdot2k^2)\ge 3^{-220}$.
+\end{proof}
+
+\begin{theorem}[Geometric transfer]\label{node-spectral-transfer}
+\lean{Kontorovich.ApollonianLocalGlobal.bk_apollonian_combinatorial_to_geometric_effective, Kontorovich.ApollonianLocalGlobal.bkH3_eigen_tail_lt_quarter, Kontorovich.ApollonianLocalGlobal.bkH3_level_one_base_gap_explicit, Kontorovich.ApollonianLocalGlobal.scalarExplicitGap, Kontorovich.ApollonianLocalGlobal.bkGeneratorPath_speed_explicit}
+\leanok
+\uses{node-effective-expansion,node-baseground,node-exponent}
+For the Apollonian congruence covers the Rayleigh quotient on the orthogonal complement of the ground state is at least $\delta(2-\delta)+a$, where $a=3^{-11234000}$.
+\end{theorem}
+\begin{proof}
+\leanok
+For the normalized ground state $\phi$, the localization error including
+the auxiliary cutoff is at most $1280/8000^2$. Since
+$1-\lambda_0=(\delta-1)^2\ge 1/10000$, the mass of $\phi^2$ outside the
+height sublevel $K_1$ in the base domain is at most $1/5$. A single box contains $K_1$. The pointwise Poisson kernel
+bounds control the ratio of the maximum and minimum of $\phi$ on the box.
+A weighted Poincaré inequality there gives the base gap for the fibre mean.
+
+For the component of mean zero on each fibre, the finite gap of at least
+$3^{-220}$ bounds the variance by generator displacements. Integrating
+along paths to generator translates and bounding their speed and the
+overlap of the tubes gives an energy bound independent of the level.
+Both components admit the stated lower bound.
+\end{proof}
+
+\begin{theorem}[Spherical spectrum]\label{node-spectral-duality}
+\lean{Kontorovich.ApollonianLocalGlobal.bk_spherical_rayleigh_witness}
+\leanok
+
+Weak containment at $s$ gives a unit scalar test orthogonal to the ground
+state with Rayleigh quotient at most $s(2-s)+\epsilon$.
+\end{theorem}
+\begin{proof}
+\leanok
+Average the approximating vectors over the compact subgroup and smooth
+by a radial bump. The energy kernel yields a test against the spherical
+coefficient. Descend to the scalar quotient and normalize the witness.
+\end{proof}
+
+\begin{theorem}[Matrix coefficients]\label{node-spectral-mixing}
+\lean{Kontorovich.ApollonianLocalGlobal.bk_mixing_with_gap, Kontorovich.ApollonianLocalGlobal.kontorovich_oh_matrix_coefficient}
+\leanok
+
+For $1<s_0<2$, the exclusion of spherical parameters in $[s_0,2]$ gives the matrix coefficient estimate BK (4.8) for every $\Theta=s_0+\epsilon<2$ with $\epsilon>0$. This formulation of BK Theorem 4.4 retains the positive $\epsilon$ in Kontorovich--Oh, Proposition 5.3.
+\end{theorem}
+\begin{proof}
+\lean{Kontorovich.ApollonianLocalGlobal.bk_minimal_transverse, Kontorovich.ApollonianLocalGlobal.bk_minimal_contact, Kontorovich.ApollonianLocalGlobal.bk_radial_bound, Kontorovich.ApollonianLocalGlobal.bk_irreducible_nonspherical_norm, Kontorovich.ApollonianLocalGlobal.bk_nonspherical_norm, Kontorovich.ApollonianLocalGlobal.bk_spherical_subspace_mixing_bound, Kontorovich.ApollonianLocalGlobal.bk_coefficient_of_summands}
+\leanok
+\textbf{Deviation from the cited proof.} Kontorovich--Oh decompose the representation over the unitary dual and tensor with the complementary series at $3-s_0$. They apply H\"older to establish temperedness and divide by the auxiliary spherical coefficient. The Lean proof avoids the general direct integral and this tensor product by estimating the two summands separately.
+
+Project onto the closed span of translates of compact-fixed vectors and its orthogonal complement. Both projections commute with compact derivatives. Lift the compact-fixed spectral measure to cyclic subspaces and sum the orthogonal estimates on the first summand.
+
+For the assertion following BK (4.7), prove reduced norm domination directly. In a nonspherical irreducible the least compact type $n>0$ has finite multiplicity by the Gelfand involution. With rotations $U_i$, boosts $P_i$ and projector $Q_n$, the Casimir identity and the missing lower type give
+\[
+ P_1 U_2-P_2 U_1+n P_0=(n+2)Q_n P_0
+\]
+on this type. Maximize the real coefficient of $\operatorname{diag}(e^t,e^{-t})$ over pairs of unit vectors of this type. The projected boost contributes zero by skew-adjointness. The transverse energies agree and are at least $2n$ by the sharp weight bound. Thus the derivative at every maximizing pair with positive value $D$ is at most $-2\tanh(t)D$. Compact comparison bounds the maximum by $1/\cosh^2 t$.
+
+Cartan decomposition bounds a diagonal coefficient by $4\lVert g\rVert_F^{-2}$. Apply the convolution-power argument of Cowling--Haagerup--Howe. A failure of the reduced norm inequality in a general action passes to a pure state. The nonzero integrated test gives a dense space of continuous vectors in its GNS representation, where the compact average still vanishes. This contradicts the irreducible estimate. Apply the compact-type coefficient bound and sum with the second-order Sobolev weights.
+\end{proof}
+
+
+\begin{theorem}[Angular counting]\label{node-spectral-caps}
+\lean{Kontorovich.ApollonianLocalGlobal.bk_counting_inputs_effective, Kontorovich.ApollonianLocalGlobal.bisectorCartan_left_inv, Kontorovich.ApollonianLocalGlobal.rawBisectorBall_cusp2i_empty, Kontorovich.ApollonianLocalGlobal.raw_right_bisector_formula_false}
+\leanok
+
+The proof of BK Theorem 1.2 uses the cap estimate constructed in \texttt{bk\_counting\_inputs\_effective}. For the signed level-one group and full twist, the estimate is uniform over caps with common boundary bounds. BK (4.9) leaves the choice of pole implicit. The proof uses the forward endpoints of $g$ and $g^{-1}$, giving the product of boundary masses in BK (4.10). In the coordinates of BK Appendix A the cusp $2i$ corresponds to $(0,4/5,3/5)$. A cap there of radius $0<r\leq 1/5$ has positive mass, but cannot contain both images of the north pole for positive Cartan parameter.
+\end{theorem}
+\begin{proof}
+\uses{node-spectral-mixing,node-spectral-transfer,node-spectral-duality}
+\lean{Kontorovich.ApollonianLocalGlobal.bcr_smooth_model, Kontorovich.ApollonianLocalGlobal.bcr_model_pair, Kontorovich.ApollonianLocalGlobal.bcr_orbit_dense, Kontorovich.ApollonianLocalGlobal.capExplicitSaving, Kontorovich.ApollonianLocalGlobal.bk_counting_inputs_effective, Kontorovich.ApollonianLocalGlobal.bcrRiesz_holder_explicit}
+\leanok
+The proof derives the full-twist estimate by smoothing as in BK Lemma 5.1. The ball bound established here has exponent $\kappa\leq 1/2$. Covering a fixed cap boundary with $O(h^{-1})$ balls of radius $2h$ gives no decay with this exponent. The proof selects radii for which the boundary strips have a power saving. Project away the full ground representation before applying BK (4.8). The normalized ground vector has one complementary spectral atom. Its compact-type intertwiner eigenvalues are bounded below by a constant times $(1+\ell)^{-\delta}$. The Casimir bound sums the resulting weight $(1+\ell)^{(1+\delta)/2}$ and gives continuous representatives of the projected bumps.
+
+Poisson kernels span a dense subspace of the continuous functions. The unfolded pairing therefore identifies the Riesz transform against every continuous test. Its angular averages at the two poles give the forward and inverse cap factors. Moving the endpoints and weights by $O(\varepsilon)$ costs $O(\varepsilon^{\min(\kappa,1)})$. The normalized ray error is $O(\varepsilon^{-10}e^{-2qt})$ with $0<2q<\delta-1$. For $R=2\cosh t$, the radial density differs from $R^{\delta-1}$ by at most two. With $a=3^{-11234000}$ take $\Theta=\delta-a/8$, $q=(\delta-1)/4$,
+$u=a/160$ and $\varepsilon=T^{-u}$. For the common strip exponent
+$\sigma\ge 1/100$, the five error exponents
+\[
+  2u,\quad\Theta+10u,\quad\delta-2q+10u,\quad\delta-u\sigma,\quad\delta-u
+\]
+are all at most $\delta-a/16000$. This gives the common saving for the fixed and moving caps.
+\end{proof}
+
+\begin{theorem}[Stationary phase]\label{node-fresnel}
+\lean{Kontorovich.ApollonianLocalGlobal.quadratic_fresnel_bound}
+\leanok
+
+For a quadratic phase on $\mathbb R^2$ with invertible symmetric Hessian $H$ and smooth compactly supported amplitude $\chi$, the oscillatory integral has absolute value at most $\|\widehat\chi\|_1|\det H|^{-1/2}$, uniformly in the linear term. This is the stationary phase estimate used in BK Section 7 (see Iwaniec--Kowalski Section 8.3).
+\end{theorem}
+\begin{proof}
+\leanok
+Write $I$ for the integral. In $|I|^2$ put the two variables at $x+h$ and $x$. Subtracting the phases leaves $\langle x,Hh\rangle$ plus a constant in $x$. By Plancherel the absolute value of the inner integral is at most
+\[
+  \int |\widehat\chi(y)|\,|\widehat\chi(y-Hh)|\,dy.
+\]
+Integrating in $h$ gives $\|\widehat\chi\|_1^2/|\det H|$ by the linear change of variables. This argument works for either sign of each eigenvalue.
+\end{proof}
+
+
+\begin{theorem}[Cartan coordinates]\label{node-cartan}
+\lean{Kontorovich.ApollonianLocalGlobal.apollonian_spin_cartan, Kontorovich.ApollonianLocalGlobal.spin_cartan_exists}
+\leanok
+
+Every $g\in\mathrm{SL}_2(\mathbb C)$ admits the Cartan decomposition BK (4.9) in the chosen Euler sections, including when the radial parameter is zero.
+\end{theorem}
+\begin{proof}
+\leanok
+The singular value decomposition in the Lean library TauCeti gives $g=U\,\mathrm{diag}(d,d^{-1})V$ with $d\ge1$ and special unitary factors. Set $t=2\log d$. The Gram matrix is the identity exactly when $d=1$. Express the first-column projectors of $U$ and $V^*$ in spherical coordinates using PaperLib, reversing the second coordinate to match the Euler section. The remaining diagonal phases combine into one twist in $[0,1)$.
+\end{proof}
+
+
+\begin{theorem}[Orbital exponent]\label{node-exponent}
+\lean{Kontorovich.ApollonianLocalGlobal.apollonian_critical_exponent_bounds, Kontorovich.ApollonianLocalGlobal.Growth.point_word, Kontorovich.ApollonianLocalGlobal.Growth.exponent_bounds, Kontorovich.ApollonianLocalGlobal.Growth.balance, Kontorovich.ApollonianLocalGlobal.Growth.cone, Kontorovich.ApollonianLocalGlobal.Growth.converges, Kontorovich.ApollonianLocalGlobal.Growth.diverges, Kontorovich.ApollonianLocalGlobal.Growth.height_compare}
+\leanok
+
+\uses{node-cartan}
+For the signed group in BK Appendix A, the abscissa of convergence of the series in BK (4.3) lies in $[101/100,7/4]$. This supplies the strict inequalities used in BK Remark 4.2.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the four Descartes reflections to $(1,1,1,1)$. Write $H=\sum x_i$ and $q_i=H-2x_i$. Work on two copies of the signed group, applying reflection zero to the second copy. A fixed lift of a pair of reflections and its inverse exchange the copies. Each edge changes $H$ to $H+2q_i$ and reverses the sign of $q_i$. The Hermitian model compares $H$ with $\exp(t)$ on both copies.
+ 
+Away from the root the four faces are $-p,a,b,c$ with $0<p\le H/2$ and $p<a,b,c\le H$. The invariant $H^2-2\sum x_i^2=8$ gives $p(a+b)\le ab$ and its permutations. Thus $p/a,p/b,p/c$ have pairwise sums at most one. Applying $x^{7/4}\le x(1+3x)/4$ and separating the case of one ratio above $1/2$ gives
+\[
+ a^{-7/4}+b^{-7/4}+c^{-7/4}+H^{-7/4}/16\le p^{-7/4}.
+\]
+Sum the signed face weights over a finite height sublevel. Interior edges cancel, outgoing terms are positive, and the finitely many root terms bound the sum of $H^{-7/4}$.
+
+The three increasing neighbors have heights summing to at most $8H$. Bernoulli's inequality gives a sum of their inverse $101/100$ powers strictly greater than $H^{-101/100}$. Give each edge the inverse power of its larger height with opposite signs at the two ends. Absolute summability would force the total to vanish, contradicting strict positivity at every vertex. This proves divergence at $101/100$ without identifying the limit set.
+\end{proof}
+
+
+\begin{theorem}[Boundary measure]\label{node-spectral-boundary}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_boundary_probability_and_cap_bound, Kontorovich.ApollonianLocalGlobal.boundary_cluster_conformal_integral, Kontorovich.ApollonianLocalGlobal.spin_cap_of_global_measure_explicit}
+\leanok
+
+For the signed group at level one, the orbital probability measures converge weakly to the Patterson--Sullivan measure. Its support contains the parabolic fixed points. At almost every centre the upper cap bound holds for every positive time, with depth at most the elapsed time and cusp rank at most two. This includes the passage to the signed cover and the angular chart.
+\end{theorem}
+
+\begin{proof}
+\leanok
+Above the critical exponent the orbital weights are summable. Divergence at
+the critical exponent implies blowup of their total as the parameter
+decreases to it. The normalized interior orbit projector approaches the
+Cartan left boundary projector outside finite height sublevels, and left
+translation agrees there with projective translation up to an error tending
+to zero. After reindexing by left translation, the radial weight ratio
+converges to the Poisson multiplier at the translated basepoint.
+Compactness gives weak cluster probabilities. Given critical divergence,
+every cluster satisfies the conformal Borel pushforward and is supported in
+the angular limit set. Uniqueness among these supported conformal probabilities
+gives the full limit in BK (4.3).
+For $M\ge0$ and $\delta\le2$, the depth and rank condition in the cap
+estimate is equivalent to a bound at radius $e^{-t}$ by
+$M e^{-(2\delta-2)t}$.
+Separate thick returns from excursions into the six cusp charts. In each
+cusp sum the translated rank-one strips to bound the Poisson integral.
+Every neighborhood of a parabolic fixed point has positive mass.
+\end{proof}
+
+
+\begin{theorem}[Uniform decay]\label{node-decay}
+\lean{Kontorovich.ApollonianLocalGlobal.varju_theorem_A1_effective, Kontorovich.ApollonianLocalGlobal.bk_apollonian_combinatorial_to_geometric_effective, Kontorovich.ApollonianLocalGlobal.bk_mixing_with_gap, Kontorovich.ApollonianLocalGlobal.BKApprox.rates}
+\leanok
+\uses{node-effective-expansion,node-baseground,node-spectral-transfer,node-spectral-duality,node-spectral-mixing,node-crt}
+The bounded product of BK Lemma A.3 and the two arithmetic gaps give a Dirichlet gap of at least $3^{-220}$ in BK Theorem A.1 at every level. One exponent $\Theta<\delta$ works on all covers.
+\end{theorem}
+\begin{proof}
+\leanok
+Transfer the arithmetic gaps, exclude the upper spherical parameters using the scalar gap, and choose the decay parameter strictly inside that interval. The base eigenfunction uses the boundary measure. The decay proof also uses arithmetic expansion, geometric transfer, spherical duality and the coefficient bound.
+\end{proof}

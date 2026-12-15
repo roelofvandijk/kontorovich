@@ -1,0 +1,44 @@
+html { color-scheme: light; }
+body { color: #23332f; background: #f7f8f2; font-family: system-ui, sans-serif; line-height: 1.65; }
+h1, h2, h3 { color: #183229; font-family: Georgia, serif; }
+a { color: #236657; text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible { outline: 2px solid #326956; outline-offset: 3px; }
+.theorem, .lemma, .definition { border-left: 3px solid #8eac98; padding: .3rem .9rem; margin-block: 1.2rem; background: #fff; }
+.theorem p, .lemma p, .definition p { margin-block: .45rem; }
+.proof { border-left: 1px solid #becdc3; padding-left: 1rem; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+.trust-legend { display: flex; flex-wrap: wrap; gap: .55rem 1rem; padding: .55rem 0; font-size: .9rem; }
+.trust-legend span { border: 1px solid var(--ink); background: var(--color); color: #22352d; border-radius: .2rem; padding: .1rem .5rem; }
+.trust-legend .checked { --ink: #286448; --color: #c0e0cb; }
+.trust-legend .conditional { --ink: #966318; --color: #ffedc5; }
+.trust-legend .admitted { --ink: #9c2c3b; --color: #ffd8dc; }
+.trust-legend .obligation { --ink: #6b6473; --color: #ece9ef; }
+
+
+div[class$="_thmheading"] { flex-wrap: wrap; align-items: baseline; column-gap: .16rem; }
+div.thm_header_hidden_extras,
+div[class$="_thmheading"]:hover div.thm_header_hidden_extras { display: contents; }
+div.thm_header_hidden_extras > a.icon { display: none; }
+button.modal, button#toc-toggle {
+  border: 1px solid #aac2b4;
+  border-radius: .2rem;
+  color: #236657;
+  background: #f5f8ee;
+  padding: .08rem .4rem;
+  margin-left: .35rem;
+  font: 550 .77rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+button.modal:hover, button#toc-toggle:hover { background: #e0ede2; }
+.reader-status {
+  border: 1px solid var(--reader-border);
+  background: var(--reader-fill);
+  border-radius: .2rem;
+  color: #433534;
+  font: 640 .73rem/1.4 system-ui, sans-serif;
+  margin-left: .4rem;
+  padding: .08rem .45rem;
+}
+.reader-admitted { --reader-border:#9c2c3b; --reader-fill:#ffd8dc; }
+.reader-conditional { --reader-border:#966318; --reader-fill:#ffedc5; }
+ul.uses { overflow-wrap: anywhere; }

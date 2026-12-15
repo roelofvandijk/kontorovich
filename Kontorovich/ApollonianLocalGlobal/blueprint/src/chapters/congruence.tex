@@ -1,0 +1,541 @@
+\chapter{Congruence counts and expansion}\label{chap-congruence}
+
+\begin{lemma}[Fibre summation and affine lifting]\label{node-affine}
+\lean{Kontorovich.ApollonianLocalGlobal.fibre_count_le, Kontorovich.ApollonianLocalGlobal.modulus_dvd_det, Kontorovich.ApollonianLocalGlobal.small_minor_zero, Kontorovich.ApollonianLocalGlobal.common_primitive_normal}
+\leanok
+A uniform upper mass $M/|\orb|+\epsilon$ per vector of $\orb$ gives
+$|S|(M/|\orb|+\epsilon)$ on a slice $S$. For integral rows of height at most
+$H$, a common dot product modulo $q$ against a primitive normal implies a
+common exact dot product against some primitive integral normal when
+$q>24(2H)^4$.
+\end{lemma}
+\begin{proof}
+\leanok
+Sum the error once per vector. For the lift, subtract a base row. The
+adjugate and the B\'ezout witness make $q$ divide each four-by-four minor.
+The height bound forces those minors to vanish. Take a nonzero rational
+normal to the span, clear denominators and divide by its content.
+An empty row family needs no base row and admits any primitive normal.
+\end{proof}
+
+\begin{lemma}[Odd-prime cone slices]\label{node-cone}
+\lean{Kontorovich.ApollonianLocalGlobal.even_omits_neg_identity_seven, Kontorovich.ApollonianLocalGlobal.dyadic_nonlift, Kontorovich.ApollonianLocalGlobal.vector_orbit_card, Kontorovich.ApollonianLocalGlobal.card_quadric_slice_le}
+\leanok
+For an odd prime $p$, a nonzero normal $\alpha\in\mathbb F_p^4$
+and $t\in\mathbb F_p$, the set $D(v)=b$ for a fixed level $b$, $\alpha\cdot v=t$ has
+at most $2p^2$ points.
+\end{lemma}
+\begin{proof}
+\leanok
+Parametrize the affine hyperplane. Its direction is three-dimensional
+and cannot be totally singular for the nondegenerate Descartes form.
+Count along lines in a direction with nonzero quadratic coefficient,
+using at most two roots on each line.
+\end{proof}
+
+\begin{lemma}[Finite gap transfer]\label{node-gap}
+\lean{Kontorovich.ApollonianLocalGlobal.gap_of_bounded_product}
+\leanok
+Suppose each element of a finite group is a product of $k\geq1$ elements
+from specified subgroups $H_i$. Each meet $S\cap H_i$ with the ambient
+generating set is nonempty. If its Dirichlet gap is $\lambda_i$, and
+$0\leq\mu\leq\lambda_i |S\cap H_i|/|S|$ for each $i$, then the
+ambient gap is at least $\mu/(2k^2)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Average the squared displacement of a mean-zero function over the group
+to find a large displacement. Telescope the product to find a moving
+factor. Subtract the average on its right cosets and apply the subgroup
+gap, preserving the proportion of generators.
+\end{proof}
+
+\begin{lemma}[Dyadic correction]\label{node-dyadic-lift}
+\lean{Kontorovich.ApollonianLocalGlobal.dyadic_induction_checks, Kontorovich.ApollonianLocalGlobal.dyadic_hensel_step, Kontorovich.ApollonianLocalGlobal.dyadic_gaussian_corrections, Kontorovich.ApollonianLocalGlobal.dyadic_fifth_identity}
+\leanok
+At precision $2^{n+8}$ the three factors congruent to identity modulo
+$16$ can be corrected by $2^{n+4}$ times matrices, provided the scaled
+trace conditions and the conjugate linear equation hold. The corrected
+factors still have determinant one and their product hits the target.
+The Gaussian correction identity supplies trace-free matrices spanning
+the required $8$-scaled directions modulo $16$.
+\end{lemma}
+\begin{proof}
+\leanok
+For $d=2^{n+4}$, both $d^2=0$ and $16d=0$ at the target precision.
+Thus the determinant and product retain only the linear terms. Checking
+the Gaussian identity entry by entry gives an explicit solution to
+the linear problem at this step. The fifth display gives $iE_{21}$ after removing the common factor. The calculation in the Gaussian quotient verifies this identity for every $m\ge 8$.
+\end{proof}
+
+\begin{theorem}[Modular counting]\label{node-slice}
+\lean{Kontorovich.ApollonianLocalGlobal.WordShell.modular_count, Kontorovich.ApollonianLocalGlobal.small_orbit_count, Kontorovich.ApollonianLocalGlobal.two_factor_large_count_power_saving}
+\leanok
+\uses{node-affine,node-cone}
+The coordinate slice has relative size at most $32q^{-1/12}$. With the small-modulus vector errors, the auxiliary-prime row errors and the height and scale hypotheses of BK Lemma 5.2, the number of retained indices is at most $64AB/q^\alpha$ for $0<\alpha\leq1/12$, where $A,B$ bound the two factor sizes.
+\end{theorem}
+\begin{proof}
+\leanok
+Three visits to a slice on a quadratic reflection segment force a Vandermonde divisibility. Primitivity excludes this in every direction simultaneously when $8L^{12}<q$. For large moduli lift the affine condition to an exact one and count dual rows on the level-one quadric at an auxiliary prime. Sum the error over all vectors in the orbit.
+\end{proof}
+
+\begin{theorem}[Alternating products]\label{node-word}
+\lean{Kontorovich.ApollonianLocalGlobal.varju_imaginary_lower_word, Kontorovich.ApollonianLocalGlobal.orderedSubgroupProduct_crt_iff}
+\leanok
+
+For $p\geq5$, given the real determinant-one image in the first subgroup and the third generator in the second, each imaginary lower unipotent at level $p^m$ is a product of at most nine alternating pairs. A separate CRT lemma combines prescribed local factorizations given subgroup surjectivity and separation of the ambient group.
+\end{theorem}
+\begin{proof}
+\leanok
+Lift unit squares at odd primes and use the conjugation identity in BK (A.6). Multiplying adjacent real factors at the three joins of the four words leaves nine pairs. For CRT lift each position in the product simultaneously, then use separation to identify the product.
+\end{proof}
+
+\begin{theorem}[Signed real subgroup]\label{node-realgroup}
+\lean{Kontorovich.ApollonianLocalGlobal.varjuRealGenerated_eq_congruence, Kontorovich.ApollonianLocalGlobal.varjuRealGenerated_finiteIndex, Kontorovich.ApollonianLocalGlobal.varjuRealGenerated_contains_level_four, Kontorovich.ApollonianLocalGlobal.varju_unsigned_omits_center}
+\leanok
+
+With the signed generators used in the gap estimate on p.~54, the group is precisely the subgroup of $\mathrm{SL}_2(\Z)$ with upper-right entry divisible by four. It has finite index.
+\end{theorem}
+\begin{proof}
+\leanok
+Use centered Euclidean descent on the first column. For odd top entry $a$, a lower shear yields $2|c|<|a|$. An upper shear by a multiple of four then makes the top entry at most $2|c|$ in magnitude. The triangular base case needs the central sign. The unsigned generators reduce to lower unitriangular matrices modulo four and exclude $-I$. Both signed models supply the principal kernel inclusion required for the arithmetic gap.
+\end{proof}
+
+\begin{theorem}[Large prime powers]\label{node-largeprime}
+\lean{Kontorovich.ApollonianLocalGlobal.varju_lower_word, Kontorovich.ApollonianLocalGlobal.varju_upper_word, Kontorovich.ApollonianLocalGlobal.varju_large_prime_word, Kontorovich.ApollonianLocalGlobal.varju_large_prime_alternating_product, Kontorovich.ApollonianLocalGlobal.varju_real_image_of_generators, Kontorovich.ApollonianLocalGlobal.varju_large_prime_product_of_generators, Kontorovich.ApollonianLocalGlobal.varju_unit_lower_left_more_than_half, Kontorovich.ApollonianLocalGlobal.varju_gaussian_prime_power_product}
+\leanok
+\uses{node-word}
+For $p\ge5$ and a coefficient ring spanned by $1,i$ over $\Z/p^m\Z$ with $i^2=-1$, the generator inclusions in BK Appendix A give a factorization into at most $72$ alternating pairs. In particular this holds on the Gaussian quotient for the two subgroups generated by the reductions of the matrices in BK (A.2).
+\end{theorem}
+\begin{proof}
+\leanok
+Real elementary operations give the real image. At most two maximal ideals obstruct the lower-left entry from being a unit. Each rules out at most one of five translates. Double counting gives a set larger than half the group. Adding a real lower shear costs one more pair, giving ten for a lower unipotent. Weyl conjugation gives twelve for an upper unipotent. The upper, lower and upper factors therefore fit in $36$ pairs. The product of two copies of the majority set covers the group, giving $72$ pairs. Padding by identities gives the common length $10^{13}$ for the Chinese remainder theorem.
+\end{proof}
+
+\begin{theorem}[Arithmetic images]\label{node-models}
+\lean{Kontorovich.ApollonianLocalGlobal.varjuSignedSubgroup_eq_closure, Kontorovich.ApollonianLocalGlobal.varjuQuotientModel_surjective, Kontorovich.ApollonianLocalGlobal.varjuQuotientModel_injective, Kontorovich.ApollonianLocalGlobal.varjuQuotientModel_generators}
+\leanok
+\uses{node-realgroup}
+Both signed subgroups have congruence images isomorphic to the image of the same integral group at the same level.
+\end{theorem}
+\begin{proof}
+\leanok
+Embed the first subgroup in the Gaussian matrices and conjugate by the upper unipotent with entry $2i$ for the second. The conjugation commutes with reduction and carries the two generators to the required matrices.
+\end{proof}
+
+\begin{theorem}[Assembly at all levels]\label{node-crt}
+\lean{Kontorovich.ApollonianLocalGlobal.varju_crt_gaussian_signed, Kontorovich.ApollonianLocalGlobal.varju_signedSubgroup_crt, Kontorovich.ApollonianLocalGlobal.varju_product_of_local, Kontorovich.ApollonianLocalGlobal.varju_signed_product_of_small, Kontorovich.ApollonianLocalGlobal.varju_lemma_A3}
+\leanok
+\uses{node-models,node-largeprime,node-kernels}
+At every positive modulus each element of the signed quotient is a product of $10^{13}$ alternating pairs.
+\end{theorem}
+\begin{proof}
+\leanok
+On p.~60 the indexed factors are given at level $q$ and compared modulo $p_k^{m_k}$. The assembled factors are printed at level $p^m$. They must be taken at level $q$ to realize all the local conditions simultaneously. The unipotent generators have period dividing the modulus. Isolate their powers at each CRT component. At odd levels the Weyl square supplies the central sign, leaving the global sign free at two. Lift each position of the alternating product and check equality of matrices entrywise using the intersection of the prime-power ideals.
+\end{proof}
+
+\begin{theorem}[Small prime powers]\label{node-kernels}
+\lean{Kontorovich.ApollonianLocalGlobal.varju_kernel_dyadic_pairs, Kontorovich.ApollonianLocalGlobal.three_linear_span, Kontorovich.ApollonianLocalGlobal.varju_three_kernel_word, Kontorovich.ApollonianLocalGlobal.varju_base_card_two, Kontorovich.ApollonianLocalGlobal.varju_base_card_three, Kontorovich.ApollonianLocalGlobal.varju_product_of_kernel, Kontorovich.ApollonianLocalGlobal.varju_small_products}
+\leanok
+\uses{node-models,node-dyadic-lift}
+BK Lemma A.4 holds at $2^m$ and $3^m$ with $10^{13}$ alternating pairs.
+\end{theorem}
+\begin{proof}
+\leanok
+At two retain real factors congruent to $I$ modulo $16$. The fifth calculation supplies the trace-free direction $iE_{21}$. Integral shears realize the corrections without assuming surjectivity of reduction. At three use $4\equiv1$ to realize upper shears and span the trace-free errors modulo three. Each kernel costs three pairs. A unit pivot in the top row at level $128$ bounds the quotient by $2(128^2)^3$, and the matrix count at level three gives $9^4$. Growth of the finite word balls gives representatives short enough to include the kernel correction.
+\end{proof}
+
+\begin{theorem}[Spin action in Appendix coordinates]\label{node-spin}
+\lean{Kontorovich.ApollonianLocalGlobal.lemma_2_2_generators, Kontorovich.ApollonianLocalGlobal.spin_pullback_order, Kontorovich.ApollonianLocalGlobal.spinForm_det, Kontorovich.ApollonianLocalGlobal.spinForm_injective, Kontorovich.ApollonianLocalGlobal.spin_generator, Kontorovich.ApollonianLocalGlobal.spin_even_word, Kontorovich.ApollonianLocalGlobal.spin_lift_even, Kontorovich.ApollonianLocalGlobal.spin_kernel, Kontorovich.ApollonianLocalGlobal.spin_group_iff}
+\leanok
+
+Put $t=-a+b+c+d$. The Hermitian matrix
+\[\begin{pmatrix}4(b+d)&t+2id\\t-2id&c+d\end{pmatrix}\]
+has determinant $-F$. The Gaussian matrices inducing even words under $X\mapsto gXg^*$ form exactly the signed Appendix group.
+\end{theorem}
+\begin{proof}
+\leanok
+For $A=\begin{pmatrix}1&i\\0&1\end{pmatrix}$ form $A^{-1}gA$ and multiply the upper and lower off-diagonal entries by $-i$ and $i$ respectively. For the matrices in BK Lemma 2.2 the results are $\gamma_1,-\gamma_2,\gamma_3$ of BK (A.2). Both signs occur in each generating set. Evaluate each generator BK (A.2) on the Hermitian matrix. The three actions are $S_j S_1$ for $j=2,3,4$. Compose them and their inverses to realize every pair. A matrix acting trivially on the images of $(1,1,0,0),(1,0,1,0),(1,0,0,0)$ is diagonal with equal diagonal entries. The determinant forces the two possible signs.
+\end{proof}
+
+\begin{theorem}[Congruence level and cosets]\label{node-spinlevel}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_reduce_form, Kontorovich.ApollonianLocalGlobal.spin_vector_congruence, Kontorovich.ApollonianLocalGlobal.spin_row_congruence, Kontorovich.ApollonianLocalGlobal.spinVector_image, Kontorovich.ApollonianLocalGlobal.spinVector_index, Kontorovich.ApollonianLocalGlobal.spinVector_cosets, Kontorovich.ApollonianLocalGlobal.spin_local_coset, Kontorovich.ApollonianLocalGlobal.spin_right_coset}
+\leanok
+\uses{node-spin}
+Spin level $4q$ suffices for both the vector and dual row modulo $q$. Fixing the first word and prescribing the relabelled output gives a left coset of a subgroup containing the principal kernel and the central sign. Its index is the size of the even vector orbit.
+\end{theorem}
+\begin{proof}
+\leanok
+The inverse coordinate map costs a denominator of four. Equal reductions remain equal after conjugate transpose. Recover rows by testing the four coordinate vectors. Left translation permutes equal-size fibres of the orbit map. Relabel and pull the target through the first action. This gives exactly the weighted difference in BK (6.6), including the bend cut.
+\end{proof}
+
+\begin{theorem}[Radial sizes and matrix heights]\label{node-spinheight}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_height_finite, Kontorovich.ApollonianLocalGlobal.spin_base_center, Kontorovich.ApollonianLocalGlobal.spin_product_size, Kontorovich.ApollonianLocalGlobal.spin_output_height, Kontorovich.ApollonianLocalGlobal.spin_row_height, Kontorovich.ApollonianLocalGlobal.spin_total_height, Kontorovich.ApollonianLocalGlobal.WordShell.spin_fibre}
+\leanok
+\uses{node-spin,node-fibres}
+Every bounded Frobenius ball on a congruence subgroup is finite. For fixed $v$ and Gaussian lift $g$ each coordinate of the transformed vector is bounded by $6\|X(v)\|_1\|g\|_F^2$, using the entrywise sum norm.
+\end{theorem}
+\begin{proof}
+\leanok
+Bound the eight integral coordinates by the Frobenius radius. Each product of two matrix entries costs at most the squared Frobenius norm. Apply the inverse coordinate map. Testing coordinate vectors bounds the first rows. Testing the four null probes and the all-ones vector bounds the second totals. Distinct second lifts modulo sign give distinct actions.
+\end{proof}
+
+\begin{theorem}[BK Lemmas 5.1 and 5.3]\label{node-smoothed}
+\lean{Kontorovich.ApollonianLocalGlobal.SpinList, Kontorovich.ApollonianLocalGlobal.spinAnnulus, Kontorovich.ApollonianLocalGlobal.spin_annulus_counts, Kontorovich.ApollonianLocalGlobal.shell_family_of_regular_counts, Kontorovich.ApollonianLocalGlobal.spin_offset, Kontorovich.ApollonianLocalGlobal.spinTest_word, Kontorovich.ApollonianLocalGlobal.spinTest_le, Kontorovich.ApollonianLocalGlobal.projected_coset_smoothing, Kontorovich.ApollonianLocalGlobal.spin_smoothed_bound}
+\leanok
+\uses{node-decay,node-spinlevel}
+In BK (5.2)--(5.3) the paper counts a coset in a ball. For BK Lemma 5.2 take the annulus $Y\leq\|g\|^2<2Y$ in the spin group $\Gamma$ and count once modulo sign. Write $N$ for the total, $N(aS)$ for the count in the coset $aS$, and $d=[\Gamma:S]$. Here $S$ contains the central signs and the kernel of reduction at level $4q$. The proof of \texttt{spin\_annulus\_counts} gives
+\[
+ \left|N(aS)-\frac{N}{d}\right|\ll Y^{\delta-\epsilon/11}.
+\]
+Here $-I\in S$ ensures that membership in the coset is independent of the lift. The implied constant is independent of $q,S,a$. Only the upper bound is needed for the row and vector counts in BK Lemma 5.2. The sharp annulus comparison supplies the smoothing error for this application, with $K=1$. The row and vector bounds enter \texttt{WordShell.modular\_count} as hypotheses. The proof of \texttt{shell\_family\_of\_word\_counts} supplies them for the moduli up to the bend bound used in BK Section 8.
+
+For BK Lemma 5.3 the second factor lies in the annulus, while the bend restriction and phase depend on the product. Now $K\geq1$ bounds the variation of the phase per unit displacement. Given projected bumps with Sobolev size $\le L\xi^{-5}$, radial moment $\le MY^{\delta-\epsilon}$ and a sharp comparison with cost $C_S(\xi KY^\delta+Y^{\delta-\epsilon})$, the weighted discrepancy is at most
+\[(C_S+2CL^2M)(r+1+r^{-10})Y^{\delta-\epsilon/11}K^{10/11}.\]
+\end{theorem}
+\begin{proof}
+\leanok
+Use the nearest real representative of the tent argument. The phase is evaluated after the first factor and the radial annulus on the second. The projected coefficients cost $CL^2\xi^{-10}$ times the decay function at each level. The common ground contribution cancels with the reciprocal subgroup index. Optimize at $\xi=rY^{-\epsilon/11}K^{-1/11}$. The quotient construction and the two sharp comparisons supply the remaining hypotheses.
+\end{proof}
+
+\begin{theorem}[Six-sided fundamental polyhedron]\label{node-domain}
+\lean{Kontorovich.ApollonianLocalGlobal.decodeSpin_action, Kontorovich.ApollonianLocalGlobal.realOrbit_doubledChamber_disjoint, Kontorovich.ApollonianLocalGlobal.spin_geometric_height_finite, Kontorovich.ApollonianLocalGlobal.chamberScore_min, Kontorovich.ApollonianLocalGlobal.trace_chamberScore, Kontorovich.ApollonianLocalGlobal.chamber_cover, Kontorovich.ApollonianLocalGlobal.chamber_center, Kontorovich.ApollonianLocalGlobal.chamberFaces_closed, Kontorovich.ApollonianLocalGlobal.chamberFaces_interior, Kontorovich.ApollonianLocalGlobal.spin_finite_domain}
+\leanok
+\uses{node-spin,node-spinheight}
+The level-one spin group has a finite-sided domain in the determinant-one Hermitian model of $\mathbb H^3$.
+\end{theorem}
+\begin{proof}
+\leanok
+BK \S4.1 uses geometric finiteness. Write $t=\sum x_j$ and $f_i=t-2x_i$ in real Descartes coordinates. Double the chamber across face zero. Its six trace inequalities are $f_i\ge0$ and $f_i+2f_0\ge0$ for $i\ne0$. The constant vector $1/\sqrt8$ is interior. Minimize $\min(t,t+2f_0)$ along an orbit. Six times this minimum of two linear forms bounds the Hermitian trace from above. Completing the square bounds both Gaussian row norms on trace sublevels. Comparing the minimizer with both orders of each reflection pair gives the inequalities. After adjacent cancellations a nonempty reduced even word leaves the strict chamber by the negative face recurrence. The kernel consists of the two central signs.
+\end{proof}
+
+\begin{theorem}[Measurable scalar domains]\label{node-transversal}
+\lean{Kontorovich.ApollonianLocalGlobal.h3Chart_action, Kontorovich.ApollonianLocalGlobal.h3Height_finite, Kontorovich.ApollonianLocalGlobal.h3Key_injective, Kontorovich.ApollonianLocalGlobal.measurableSet_h3Key_le, Kontorovich.ApollonianLocalGlobal.h3Level_finite, Kontorovich.ApollonianLocalGlobal.h3BaseDomain_measurable, Kontorovich.ApollonianLocalGlobal.h3BaseDomain_rep, Kontorovich.ApollonianLocalGlobal.h3BaseDomain_fundamental}
+\leanok
+\uses{node-spinheight}
+At each principal level the upper half-space action admits a Borel set meeting each orbit in one point.
+\end{theorem}
+\begin{proof}
+\leanok
+The determinant-one chart has diagonal $((|z|^2+y^2)/y,1/y)$ and upper entry $z/y$. It carries the upper half-space action to $X\mapsto gXg^*$. Trace sublevels are finite on the group by the Gaussian row bound. Order the orbit by trace and then by $(\Re z,\Im z,y)$ to resolve ties, including stabilizers. The defining inequalities are countably many Borel comparisons. This is the scalar domain in BK \S4, distinct from a transversal on the full spin group.
+\end{proof}
+
+\begin{theorem}[The two stabilizers]\label{node-rowcoset}
+\lean{Kontorovich.ApollonianLocalGlobal.smoothing_coset_order, Kontorovich.ApollonianLocalGlobal.spinRow_cosets, Kontorovich.ApollonianLocalGlobal.spin_move_stabilizer, Kontorovich.ApollonianLocalGlobal.spin_vector_section, Kontorovich.ApollonianLocalGlobal.SpinList.vector_bound, Kontorovich.ApollonianLocalGlobal.SpinList.row_bound, Kontorovich.ApollonianLocalGlobal.spinRowOrbit_card_lower, Kontorovich.ApollonianLocalGlobal.spinRowConjugate_word, Kontorovich.ApollonianLocalGlobal.spinRow_primal_card_zero}
+\leanok
+\uses{node-spinlevel}
+Vector equality is a left coset condition, and equality of output rows is a right coset condition. The row orbit modulo $p\ge5$ prime has at least $p^3/16$ elements.
+\end{theorem}
+\begin{proof}
+\leanok
+Take the two stabilizers at level $4q$ and conjugate the row stabilizer to use the same one-sided estimate. The map $x\mapsto 2x-(\sum x_i)\mathbf1$ intertwines the transpose action with reversed words. From $(1,-1,-1,-1)$ a shear gives at least $p/4$ first coordinates $1-2t^2$ with $t\ne0$. At each, the two shears give at least $p/4$ nonzero last coefficients and all $p$ middle coefficients. Transport by permutation and spin lift.
+\end{proof}
+
+\begin{theorem}[Radial decay integral]\label{node-moment}
+\lean{Kontorovich.ApollonianLocalGlobal.spinAnnulus_mixing_moment_le, Kontorovich.ApollonianLocalGlobal.isCompact_spin_radial_le, Kontorovich.ApollonianLocalGlobal.bkMixingDecay_eq_radial}
+\leanok
+\uses{node-spinlist}
+A Haar ball bound $MY^2$ for squared norm below $2Y$ gives an annular decay integral at most $MY^\Theta$ for $\Theta\le2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Compact sublevels ensure finite measure. The decay is the squared norm raised to $\Theta-2$, bounded by $Y^{\Theta-2}$ on the annulus. With the projected comparisons and the decay inequality as hypotheses, apply BK (5.10) with $K=1$.
+\end{proof}
+
+\begin{theorem}[Radial boundary layers]\label{node-thin}
+\lean{Kontorovich.ApollonianLocalGlobal.thin_shell_rpow_le, Kontorovich.ApollonianLocalGlobal.bisector_thin_shell_le_of_error, Kontorovich.ApollonianLocalGlobal.vinogradov_bisector_thin_shells, Kontorovich.ApollonianLocalGlobal.spinLayer_le_caps, Kontorovich.ApollonianLocalGlobal.spinLayer_count, Kontorovich.ApollonianLocalGlobal.spin_boundary_count, Kontorovich.ApollonianLocalGlobal.spin_boundary_absorb}
+\leanok
+\uses{node-bandcount,node-spectral-caps}
+In BK (5.9) the union of the two layers of half-width $4\xi Y$ at squared norms $Y$ and $2Y$ has cardinality at most $C(\xi Y^\delta+Y^\theta)$, uniformly for $0<\xi\le1/32$ and sufficiently large $Y$.
+\end{theorem}
+\begin{proof}
+\leanok
+For $Y/2\le a\le b\le3Y$ with $b-a\le8\xi Y$, bound $(b/a)^\delta$ by $(b/a)^2$. Subtract the ball counts and sum over a finite cap cover with the selected radii. Apply the result to both edges of the half-open annulus. This uses BK (4.10) and does not address the moving bend cut.
+\end{proof}
+
+\begin{theorem}[Haar volume of the spin ball]\label{node-haar}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_haar_exists, Kontorovich.ApollonianLocalGlobal.spin_origin_height, Kontorovich.ApollonianLocalGlobal.spinSimilarity_act, Kontorovich.ApollonianLocalGlobal.spin_ball_translate, Kontorovich.ApollonianLocalGlobal.spin_ball_grid, Kontorovich.ApollonianLocalGlobal.spin_ball_scales, Kontorovich.ApollonianLocalGlobal.spin_centers_union, Kontorovich.ApollonianLocalGlobal.spin_volume_cover, Kontorovich.ApollonianLocalGlobal.spin_ball_volume, Kontorovich.ApollonianLocalGlobal.spin_haar_moment}
+\leanok
+\uses{node-transversal,node-moment}
+Fix Haar measure $\mu$ before choosing a congruence level. For $Y\ge1$ the ball $\|g\|_F^2<2Y$ has measure at most $1024\mu(B_{10})Y^2$, where $B_{10}$ has squared radius ten.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $(z,y)=g(0,1)$, so $\|g\|_F^2=(|z|^2+y^2+1)/y$. On each dyadic band $t\le y\le2t$ with $t=2^k/(2Y)$, one has $|z|^2\le4Yt$. A square grid of spacing $t$ needs at most $256Y/t$ centers. Translating by the inverse of the upper triangular similarity at each center puts its box in $B_{10}$. Sum the geometric series and apply left invariance. This supplies the radial moment for both BK (5.10) and BK (5.22).
+\end{proof}
+
+\begin{theorem}[Regular representation on frames]\label{node-quotient}
+\lean{Kontorovich.ApollonianLocalGlobal.spinDomain_unique, Kontorovich.ApollonianLocalGlobal.spinDomain_fundamental, Kontorovich.ApollonianLocalGlobal.spinFrame_measurable, Kontorovich.ApollonianLocalGlobal.spin_right_invariant, Kontorovich.ApollonianLocalGlobal.spinRight_preserving, Kontorovich.ApollonianLocalGlobal.spinLpRep_right, Kontorovich.ApollonianLocalGlobal.spin_orbit_continuous, Kontorovich.ApollonianLocalGlobal.spin_regular_action}
+\leanok
+\uses{node-transversal}
+On every principal cover the right regular action on $L^2$ of the frame quotient is strongly continuous and unitary.
+\end{theorem}
+\begin{proof}
+\leanok
+Above the selected scalar point minimize a Borel injection to the real line on the finite set of remaining frames in the orbit. Changing fundamental domains preserves the restricted integral. The modular character is trivial by perfectness. Joint measurability and separability give measurable orbit balls. Steinhaus applied to differences of a positive-measure preimage gives continuity at the identity.
+\end{proof}
+
+\begin{theorem}[Restriction of smooth vectors]\label{node-packets}
+\lean{Kontorovich.ApollonianLocalGlobal.spinGround_rep, Kontorovich.ApollonianLocalGlobal.spin_complement, Kontorovich.ApollonianLocalGlobal.spin_regular_subspace, Kontorovich.ApollonianLocalGlobal.bkSmoothVector_restrict, Kontorovich.ApollonianLocalGlobal.bkKDerivative_restrict, Kontorovich.ApollonianLocalGlobal.bkSobolevTwo_restrict, Kontorovich.ApollonianLocalGlobal.SpinBumpPair.project}
+\leanok
+\uses{node-quotient}
+Assume the scalar measure formula and square-integrability of the lifted ground state. Smooth vectors orthogonal to its translates have the same coefficient and order-two Sobolev norm in the complement.
+\end{theorem}
+\begin{proof}
+\leanok
+The orthogonal complement of the closed cyclic span is complete and invariant. Its inclusion is an isometry intertwining the two actions. Differentiate through the inclusion, using the orthogonal projection for the converse differentiability implication. Apply the resulting identities to both vectors.
+\end{proof}
+
+\begin{theorem}[Square-integrability on the covers]\label{node-liftground}
+\lean{Kontorovich.ApollonianLocalGlobal.spinCover_fundamental, Kontorovich.ApollonianLocalGlobal.spinCover_integrable, Kontorovich.ApollonianLocalGlobal.spinGround_sq_base, Kontorovich.ApollonianLocalGlobal.spinGround_memLp}
+\leanok
+\uses{node-quotient,node-scalar}
+Given the scalar measure formula at level one, the normalized invariant ground state lifts to $L^2$ at every positive level.
+\end{theorem}
+\begin{proof}
+\leanok
+Its nonzero scalar integral implies integrability. Pull back the square via the foot map. The union of inverse translates of the base frame domain indexed by the finite reduction image is a fundamental domain for the kernel. Use invariance and change domains. This counts the central sign according to its reduction.
+\end{proof}
+
+\begin{theorem}[Scalar measure on the quotient]\label{node-scalar}
+\lean{Kontorovich.ApollonianLocalGlobal.spinAffine_group, Kontorovich.ApollonianLocalGlobal.spinAffine_unique, Kontorovich.ApollonianLocalGlobal.spinFootPoint_finite, Kontorovich.ApollonianLocalGlobal.spinFootPoint_invariant, Kontorovich.ApollonianLocalGlobal.spinAffine_jacobian, Kontorovich.ApollonianLocalGlobal.spinDensity_scale, Kontorovich.ApollonianLocalGlobal.spinScalar_invariant, Kontorovich.ApollonianLocalGlobal.spinHyperbolic_finite, Kontorovich.ApollonianLocalGlobal.spinHyperbolic_invariant, Kontorovich.ApollonianLocalGlobal.spinFoot_density, Kontorovich.ApollonianLocalGlobal.spin_fixed_vertical, Kontorovich.ApollonianLocalGlobal.spin_fixed_horizontal, Kontorovich.ApollonianLocalGlobal.spin_fixed_ae, Kontorovich.ApollonianLocalGlobal.spin_frame_stabilizer, Kontorovich.ApollonianLocalGlobal.spin_kernel_finite, Kontorovich.ApollonianLocalGlobal.spin_frame_multiplicity, Kontorovich.ApollonianLocalGlobal.spin_scalar_measure}
+\leanok
+\uses{node-quotient}
+At each level the foot map sends restricted Haar measure to a finite positive multiple of $y^{-3}\,dz\,dy$ restricted to the scalar transversal.
+\end{theorem}
+\begin{proof}
+\leanok
+The similarity group acts simply transitively on upper half-space. Haar uniqueness identifies the ambient measures since the Jacobian cancels the density and compact height sublevels have finite preimage measure. For a matrix with nonzero lower left entry a fixed point determines at most one height above each horizontal coordinate. For a triangular matrix acting nontrivially all fixed points lie over at most one horizontal coordinate. Fubini and countability remove these exceptional sets. The remaining multiplicity is the order of the finite kernel on upper half-space. Divide by this order using disjoint translates of the frame domain.
+\end{proof}
+
+\begin{theorem}[Splitting the smooth coefficient]\label{node-project}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_project_commute, Kontorovich.ApollonianLocalGlobal.spin_project_smooth, Kontorovich.ApollonianLocalGlobal.spin_project_deriv, Kontorovich.ApollonianLocalGlobal.spin_project_sobolev, Kontorovich.ApollonianLocalGlobal.spin_project_split, Kontorovich.ApollonianLocalGlobal.spin_translate_orthogonal, Kontorovich.ApollonianLocalGlobal.SpinSmoothPair.split, Kontorovich.ApollonianLocalGlobal.SpinSmoothPair.project}
+\leanok
+\uses{node-packets,node-scalar,node-liftground}
+For unprojected smooth vectors with the stated first and second derivatives, the complementary coefficient has Sobolev cost bounded by that of the original pair.
+\end{theorem}
+\begin{proof}
+\leanok
+Unitarity makes the orthogonal projection commute with the action. Projection is a contraction on the vector and on both orders of derivatives. The mixed terms vanish by orthogonality.
+\end{proof}
+
+\begin{theorem}[Ground coefficient on a cover]\label{node-sheets}
+\lean{Kontorovich.ApollonianLocalGlobal.spinCoverRep_injective, Kontorovich.ApollonianLocalGlobal.spin_frame_degree, Kontorovich.ApollonianLocalGlobal.spin_cover_mem, Kontorovich.ApollonianLocalGlobal.spin_cover_lift, Kontorovich.ApollonianLocalGlobal.spin_cover_inner, Kontorovich.ApollonianLocalGlobal.spin_cover_operator, Kontorovich.ApollonianLocalGlobal.spin_rep_ext, Kontorovich.ApollonianLocalGlobal.spin_cover_action, Kontorovich.ApollonianLocalGlobal.spin_cover_ground, Kontorovich.ApollonianLocalGlobal.spin_cyclic_pullback, Kontorovich.ApollonianLocalGlobal.spin_cover_ground_ratio, Kontorovich.ApollonianLocalGlobal.SpinSmoothPair.ground_ratio, Kontorovich.ApollonianLocalGlobal.spin_sheets_degree, Kontorovich.ApollonianLocalGlobal.SpinSmoothPair.sheet_ratio}
+\leanok
+\uses{node-project}
+Write $d$ for the degree and $m$ for the size of the image of the intermediate subgroup $S$. If both pairings with pulled-back base vectors are $\sqrt m$ times the base pairings, the ground coefficient is $m/d=[\Gamma:S]^{-1}$ times its base value.
+\end{theorem}
+\begin{proof}
+\leanok
+Pullback intertwines right translation and multiplies inner products by $d$. Its adjoint carries the principal complement into the base complement. Test against the ground translates to identify each cyclic projection with $\sqrt m/d$ times the pullback. Multiplying both factors gives the claim.
+\end{proof}
+
+\begin{theorem}[Unfolding the base pairings]\label{node-unfold}
+\lean{Kontorovich.ApollonianLocalGlobal.spinPeriod_integral, Kontorovich.ApollonianLocalGlobal.spinPeriod_test, Kontorovich.ApollonianLocalGlobal.spinPeriod_pairing, Kontorovich.ApollonianLocalGlobal.spinPeriod_translate, Kontorovich.ApollonianLocalGlobal.spinPeriod_base, Kontorovich.ApollonianLocalGlobal.spinPeriod_sheets, Kontorovich.ApollonianLocalGlobal.spinPeriod_absolute, Kontorovich.ApollonianLocalGlobal.spinPeriod_integrable_test, Kontorovich.ApollonianLocalGlobal.SpinSheetData.pairing, Kontorovich.ApollonianLocalGlobal.SpinSmoothPair.period_ratio}
+\leanok
+\uses{node-sheets}
+The periodizations of an injectively supported bump have the base pairings required in the ground coefficient formula.
+\end{theorem}
+\begin{proof}
+\leanok
+Only one summand can be nonzero on each base orbit. Unfold the absolute integral by Tonelli and use the two base $L^2$ norms. Now unfold the signed pairing and use left invariance for each of the $m$ translates. Division by $\sqrt m$ gives the factor $\sqrt m$.
+\end{proof}
+
+\begin{theorem}[Unit mass and uniform norms]\label{node-unitbump}
+\lean{Kontorovich.ApollonianLocalGlobal.spinPeriod_memLp, Kontorovich.ApollonianLocalGlobal.spinPeriod_product, Kontorovich.ApollonianLocalGlobal.spinPeriod_norm, Kontorovich.ApollonianLocalGlobal.spinPeriod_construct, Kontorovich.ApollonianLocalGlobal.SpinSheetData.orthogonal, Kontorovich.ApollonianLocalGlobal.SpinSheetData.norm, Kontorovich.ApollonianLocalGlobal.spin_injective_patch, Kontorovich.ApollonianLocalGlobal.spin_periodized_pair_norm, Kontorovich.ApollonianLocalGlobal.spinCoverRep_distinct, Kontorovich.ApollonianLocalGlobal.spinSheetShift_distinct, Kontorovich.ApollonianLocalGlobal.spinSheetShift_period, Kontorovich.ApollonianLocalGlobal.spin_periodized_coset, Kontorovich.ApollonianLocalGlobal.spinEntries_closed, Kontorovich.ApollonianLocalGlobal.spin_unit_bump, Kontorovich.ApollonianLocalGlobal.spin_bumps_all_levels}
+\leanok
+\uses{node-unfold}
+Every neighborhood of the identity supports a nonnegative bump of mass one, smooth in the matrix entries. For all levels, subgroups and representatives, the two periodizations have the original $L^2$ norm.
+\end{theorem}
+\begin{proof}
+\leanok
+Finite height sublevels isolate the identity. Shrink the neighborhood so its product with its inverse meets the discrete group only there. Restrict an ambient smooth cutoff and normalize by its positive Haar integral. Unfold squares on this patch. Distinct sheets give orthogonal functions. Sum over the images of $S$ and $aS$ and divide each sum by $\sqrt m$. This controls order zero.
+\end{proof}
+
+\begin{theorem}[Smooth quotient vectors]\label{node-smoothvectors}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_curry_linear, Kontorovich.ApollonianLocalGlobal.spin_curry_hasFDerivAt, Kontorovich.ApollonianLocalGlobal.spin_curry_smooth, Kontorovich.ApollonianLocalGlobal.spinPatchZero_mem, Kontorovich.ApollonianLocalGlobal.spinPatch_evaluate, Kontorovich.ApollonianLocalGlobal.spinPatch_period, Kontorovich.ApollonianLocalGlobal.spinPatch_operator, Kontorovich.ApollonianLocalGlobal.spin_translate_tube, Kontorovich.ApollonianLocalGlobal.spinPeriod_right, Kontorovich.ApollonianLocalGlobal.spinPeriod_smooth, Kontorovich.ApollonianLocalGlobal.spin_shift_smooth, Kontorovich.ApollonianLocalGlobal.SpinSheetData.smooth, Kontorovich.ApollonianLocalGlobal.spinKCurve_smooth, Kontorovich.ApollonianLocalGlobal.spin_orbit_path, Kontorovich.ApollonianLocalGlobal.spin_orbit_K_second, Kontorovich.ApollonianLocalGlobal.spin_smooth_periodizations}
+\leanok
+\uses{node-unitbump}
+Smooth ambient kernels on compact injective patches give smooth quotient vectors with both orders of compact derivatives.
+\end{theorem}
+\begin{proof}
+\leanok
+On a compact patch, the mean value estimate gives the derivative uniformly in the evaluation point. Induction gives smoothness into the space of continuous functions. The tube lemma keeps translated supports in one injective patch locally. Extension by zero followed by periodization is bounded into $L^2$. Compose the two maps and sum the sheets.
+\end{proof}
+
+\begin{theorem}[Uniformity in level and representative]\label{node-sobolev}
+\lean{Kontorovich.ApollonianLocalGlobal.spinKD_smooth, Kontorovich.ApollonianLocalGlobal.spinKD_support, Kontorovich.ApollonianLocalGlobal.spinPatch_deriv, Kontorovich.ApollonianLocalGlobal.spinPeriod_deriv, Kontorovich.ApollonianLocalGlobal.spin_shift_deriv, Kontorovich.ApollonianLocalGlobal.spin_deriv_sum, Kontorovich.ApollonianLocalGlobal.SpinSheetData.differentiate, Kontorovich.ApollonianLocalGlobal.SpinSheetData.norm_eq, Kontorovich.ApollonianLocalGlobal.SpinSheetData.sobolev, Kontorovich.ApollonianLocalGlobal.spin_uniform_sobolev, Kontorovich.ApollonianLocalGlobal.spin_kernel_exists, Kontorovich.ApollonianLocalGlobal.SpinKernel.pairs, Kontorovich.ApollonianLocalGlobal.SpinKernel.data}
+\leanok
+\uses{node-smoothvectors}
+The Sobolev cost of each normalized pair is exactly the base cost.
+\end{theorem}
+\begin{proof}
+\leanok
+Differentiate through the bounded patch operator. All differentiated bumps remain in the original compact support, so the same orthogonality and norm identities apply twice.
+\end{proof}
+
+\begin{theorem}[Six-dimensional Haar lower bound]\label{node-smallvolume}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_chart_grid, Kontorovich.ApollonianLocalGlobal.spin_chart_fourth, Kontorovich.ApollonianLocalGlobal.spin_chart_translate, Kontorovich.ApollonianLocalGlobal.spin_chart_cover, Kontorovich.ApollonianLocalGlobal.spinSmallBall_compact, Kontorovich.ApollonianLocalGlobal.spinChartPatch_open, Kontorovich.ApollonianLocalGlobal.spin_small_volume}
+\leanok
+\uses{node-haar}
+For $0<r\le1$ the entrywise ball of radius $r$ around the identity has Haar mass at least $c r^6$.
+\end{theorem}
+\begin{proof}
+\leanok
+Work on a fixed open patch with entries bounded by two and first entry larger than one half in modulus. Three complex entries determine the fourth with bounded distortion. A square grid in each gives $O(r^{-6})$ translates covering the patch, whose Haar mass is positive.
+\end{proof}
+
+\begin{theorem}[Second-order cost of smoothing]\label{node-orderfive}
+\lean{Kontorovich.ApollonianLocalGlobal.spinKD_zoom, Kontorovich.ApollonianLocalGlobal.spinKD_zoom_two, Kontorovich.ApollonianLocalGlobal.spin_zoom_bound, Kontorovich.ApollonianLocalGlobal.spinKD_four_two, Kontorovich.ApollonianLocalGlobal.spin_four_bound, Kontorovich.ApollonianLocalGlobal.spin_profile_bound, Kontorovich.ApollonianLocalGlobal.spin_profile_normalize, Kontorovich.ApollonianLocalGlobal.spin_profile_size, Kontorovich.ApollonianLocalGlobal.SpinKernel.base_norm, Kontorovich.ApollonianLocalGlobal.SpinKernel.size_le, Kontorovich.ApollonianLocalGlobal.spinBumpMass_lower, Kontorovich.ApollonianLocalGlobal.spin_bump_order_five, Kontorovich.ApollonianLocalGlobal.spin_kernel_scaled, Kontorovich.ApollonianLocalGlobal.spinTest_measurable, Kontorovich.ApollonianLocalGlobal.spin_annular_integrable}
+\leanok
+\uses{node-sobolev,node-smallvolume}
+For all sufficiently small $\xi>0$, there is a nonnegative kernel of mass one supported in the ball of radius $\xi/128$ with Sobolev norm at most $C\xi^{-5}$ on every cover.
+\end{theorem}
+\begin{proof}
+\leanok
+Take the fourth power of a smooth cutoff at radius $r$ and divide by its integral $M$. The half-radius plateau gives $M\ge c r^6$. In rescaled coordinates the first two derivatives cost $O(r^{-1})$ and $O(r^{-2})$. The fourth power leaves two factors of the cutoff after differentiation. Squaring and integrating gives order $r^{-4}/M$ for the squared norm. Use $r=\xi/128$ and the exact transfer. Compact radial support and strong continuity give integrability in both comparisons.
+\end{proof}
+
+\begin{theorem}[Projective normalization]\label{node-half}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_half_deriv, Kontorovich.ApollonianLocalGlobal.spin_half_sobolev, Kontorovich.ApollonianLocalGlobal.ProjectedBumps.halve, Kontorovich.ApollonianLocalGlobal.SpinKernel.half_coefficients}
+\leanok
+\uses{node-orderfive,node-sheets}
+Both tests use half of the signed coefficient. This preserves the ground ratio and does not increase the Sobolev bound.
+\end{theorem}
+\begin{proof}
+\leanok
+The signed group includes both central lifts while the list counts one. Multiply the ground coefficient and the second vector in each complementary pair by $1/2$. Compact differentiation commutes with the scalar.
+\end{proof}
+
+\begin{theorem}[Stability away from both edges]\label{node-radial}
+\lean{Kontorovich.ApollonianLocalGlobal.spinSmallBall_inv, Kontorovich.ApollonianLocalGlobal.spinSmallBall_frob, Kontorovich.ApollonianLocalGlobal.spin_translate_sq_le, Kontorovich.ApollonianLocalGlobal.spin_radius_factor, Kontorovich.ApollonianLocalGlobal.spin_annulus_stable}
+\leanok
+\uses{node-thin,node-orderfive}
+If both perturbations are within $\xi/128$ of the identity in the entries, the annulus indicator is unchanged outside the two layers of half-width $4\xi Y$.
+\end{theorem}
+\begin{proof}
+\leanok
+The adjugate preserves the entrywise ball. The triangle inequality and Frobenius submultiplicativity bound the squared norm ratio in either direction by $(1+2\xi/128)^4\le 1+\xi$. Apply this to both edges of the half-open interval.
+\end{proof}
+
+\begin{theorem}[Signed unfolding]\label{node-signed}
+\lean{Kontorovich.ApollonianLocalGlobal.spinSheetShift_union, Kontorovich.ApollonianLocalGlobal.spinSheetShift_corr, Kontorovich.ApollonianLocalGlobal.SpinKernel.unfold_pair, Kontorovich.ApollonianLocalGlobal.SpinKernel.signed_reindex, Kontorovich.ApollonianLocalGlobal.SpinKernel.level_eq, Kontorovich.ApollonianLocalGlobal.SpinKernel.base_eq, Kontorovich.ApollonianLocalGlobal.SpinKernel.signed_effective, Kontorovich.ApollonianLocalGlobal.SpinKernel.signed_finite, Kontorovich.ApollonianLocalGlobal.SpinKernel.correlation_integrable, Kontorovich.ApollonianLocalGlobal.SpinKernel.correlation_average, Kontorovich.ApollonianLocalGlobal.smoothing_conjugation_unbounded, Kontorovich.ApollonianLocalGlobal.SpinKernel.signed_integral, Kontorovich.ApollonianLocalGlobal.SpinKernel.average_error, Kontorovich.ApollonianLocalGlobal.spin_no_fixed_sign, Kontorovich.ApollonianLocalGlobal.SpinList.signed_sum}
+\leanok
+\uses{node-half,node-unfold}
+For an even measurable test supported on the annulus and bounded by one, the half coefficient integral equals half the sum of the bump averages over the signed coset of height below $4Y$.
+\end{theorem}
+\begin{proof}
+\leanok
+In BK (5.7) the right translate conjugates a diagonal perturbation by the coset representative. For upper unipotents of step $4i$ the resulting entry has imaginary part $4n(e^t-e^{-t})$, unbounded for fixed $t>0$. One may take the representative in the trivial coset, so this dependence on the representative affects the pointwise comparison while leaving the count unchanged. Centering the bump at the inverse representative by left translation avoids the conjugation.
+Fix a sheet above $aS$. The sheets above $S$ and elements of the principal kernel enumerate the coset once after inversion of the translated index. Every right sheet gives the same integral, cancelling the sheet normalization. Use disjoint support and Fubini, then substitute $g=y^{-1}ux$. The discrete sum has the same factor $1/2$ because the sign involution has no fixed points.
+\end{proof}
+
+\begin{theorem}[Sharp radial comparison]\label{node-sharpannulus}
+\lean{Kontorovich.ApollonianLocalGlobal.SpinKernel.annulus_error, Kontorovich.ApollonianLocalGlobal.SpinKernel.compare_test, Kontorovich.ApollonianLocalGlobal.SpinKernel.compare_annulus, Kontorovich.ApollonianLocalGlobal.SpinKernel.sharp_annulus}
+\leanok
+\uses{node-signed,node-radial}
+The sum of the two discrepancies for the coset and the full projective list is at most twice the combined population of the two radial layers.
+\end{theorem}
+\begin{proof}
+\leanok
+Bound the error at each signed element by the average of absolute differences. Outside the layers both indicators agree. Sum the two layer indicators over the signed range and enlarge each to the full group.
+\end{proof}
+
+\begin{theorem}[Phase and bend variation]\label{node-variation}
+\lean{Kontorovich.ApollonianLocalGlobal.spinTest_even, Kontorovich.ApollonianLocalGlobal.spinTest_osc, Kontorovich.ApollonianLocalGlobal.SpinKernel.test_error, Kontorovich.ApollonianLocalGlobal.spin_product_diff, Kontorovich.ApollonianLocalGlobal.spin_action_diff, Kontorovich.ApollonianLocalGlobal.spin_decode_diff, Kontorovich.ApollonianLocalGlobal.spin_bend_diff, Kontorovich.ApollonianLocalGlobal.spin_linear_diff, Kontorovich.ApollonianLocalGlobal.spin_exp_diff, Kontorovich.ApollonianLocalGlobal.spin_test_variation}
+\leanok
+\uses{node-signed,node-radial}
+Put $D=48\|X_s\|\|a\|^2Y\xi$ with Frobenius norms and $X_s$ the seed Hermitian matrix. For signed height below $4Y$, every bend moves by at most $D$. At $x=2p_1,y=p_2$ the phase moves by at most $2\pi|\beta|(2x^2+4xy+2y^2+1)D$.
+\end{theorem}
+\begin{proof}
+\leanok
+The perturbed product differs by at most $\xi\|a\|\|u\|$. Expand the difference of the two Hermitian actions in the two matrix factors. Decoding costs at most four. Use the triangle inequality for the four coefficients of the shifted form and the chord bound for the exponential.
+\end{proof}
+
+\begin{theorem}[Weighted sharp comparison]\label{node-weighted}
+\lean{Kontorovich.ApollonianLocalGlobal.SpinKernel.compare_weighted, Kontorovich.ApollonianLocalGlobal.SpinKernel.sharp_weighted}
+\leanok
+\uses{node-variation,node-sharpannulus}
+Write $H$ for all signed elements of height below $4Y$, $E$ for the phase bound and $B$ for the combined radial layers. The sum of both discrepancies in BK (5.22) is at most $2(\#H E+2(\#\{u\in H:|a(au)-T/100|\le D\}+B))$, with $a(au)$ the selected bend of the product.
+\end{theorem}
+\begin{proof}
+\leanok
+Away from the three layers the two tests have identical indicator factors. On a layer bound their difference by two. Enlarge both cosets to the same finite set after taking absolute values. Ranges (1) and (2) on p.~27 already separate the layer $|a-T/100|\leq 10\eta T/100$. Since BK (5.9) counts radial layers, use the moving sector estimate to count the bend layer separately.
+\end{proof}
+
+\begin{theorem}[Weighted count reduction]\label{node-outer}
+\lean{Kontorovich.ApollonianLocalGlobal.spinOuter_caps, Kontorovich.ApollonianLocalGlobal.spinOuter_count, Kontorovich.ApollonianLocalGlobal.spinPhaseCost_mono, Kontorovich.ApollonianLocalGlobal.spinTestBudget_count, Kontorovich.ApollonianLocalGlobal.spin_weighted_count}
+\leanok
+\uses{node-weighted,node-thin,node-bandcount,node-spectral-caps}
+If the phase cost is at most $\xi K$ and the bend band has size at most $J(\xi K Y^\delta+Y^{\delta-\alpha})$, the weighted discrepancy is at most $(2C+4(J+B))(\xi K Y^\delta+Y^{\delta-\alpha})$.
+\end{theorem}
+\begin{proof}
+\leanok
+Count the signed ball up to $4Y$ by a fixed finite set and a cover of both angular factors. The cap theorem gives $\#H\le CY^\delta$. Apply the radial bound with constant $B$ and exponent $\theta\le\delta-\alpha$, using $K\ge1$. The phase bound is monotone in the absolute offset.
+\end{proof}
+
+\begin{theorem}[Angular covers]\label{node-capnet}
+\lean{Kontorovich.ApollonianLocalGlobal.exists_spin_cap_net, Kontorovich.ApollonianLocalGlobal.bisectorCap_multiplicity, Kontorovich.ApollonianLocalGlobal.bisectorCap_sum_measure_le, Kontorovich.ApollonianLocalGlobal.exists_spin_direction_net, Kontorovich.ApollonianLocalGlobal.bisectorVariableCap_multiplicity, Kontorovich.ApollonianLocalGlobal.bisectorVariableCap_sum_measure_le, Kontorovich.ApollonianLocalGlobal.exists_spin_variable_net, Kontorovich.ApollonianLocalGlobal.exists_spin_cap_radius, Kontorovich.ApollonianLocalGlobal.spin_cap_exponent, Kontorovich.ApollonianLocalGlobal.spin_cap_of_global_measure_explicit, Kontorovich.ApollonianLocalGlobal.spin_cap_of_global_measure}
+\leanok
+\uses{node-radial}
+Given an upper cap mass bound $Cr^\kappa$ for $0<\kappa\le 1/2$, choose radii in $[r,2r]$ with a common boundary bound. The product cover has at most $(512r^{-3})^2$ cells and total angular mass at most $729^2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Normalize the measure on the cap of radius $4r$ before applying the buffered radius argument. Compare disjoint ambient balls of radius $r/4$ to larger balls for the packing and overlap bounds. The upper global measure formula implies the required cap bound by recentering at a support point. The geometric specialization supplies the formula for the Patterson--Sullivan measure.
+\end{proof}
+
+\begin{theorem}[Angular leading term]\label{node-rankone}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_matrix_bound, Kontorovich.ApollonianLocalGlobal.spin_diagonal_remainder, Kontorovich.ApollonianLocalGlobal.spin_unitary_norm, Kontorovich.ApollonianLocalGlobal.spin_leading_trace, Kontorovich.ApollonianLocalGlobal.spin_cartan_remainder, Kontorovich.ApollonianLocalGlobal.spinLine_sub_norm_le, Kontorovich.ApollonianLocalGlobal.spinLine_norm_le, Kontorovich.ApollonianLocalGlobal.bisectorEulerSection_projector, Kontorovich.ApollonianLocalGlobal.bisectorEulerSection_unitary, Kontorovich.ApollonianLocalGlobal.spin_cartan_height, Kontorovich.ApollonianLocalGlobal.spin_trace_product_le, Kontorovich.ApollonianLocalGlobal.spin_leading_diff, Kontorovich.ApollonianLocalGlobal.spin_matrix_cross, Kontorovich.ApollonianLocalGlobal.spin_direction_error, Kontorovich.ApollonianLocalGlobal.spin_direction_diff, Kontorovich.ApollonianLocalGlobal.spinCutBend_cross_le, Kontorovich.ApollonianLocalGlobal.spin_bend_cross_cap}
+\leanok
+\uses{node-variation}
+For height $H>2$, write $P,Q$ for the two angular rank-one projectors. Then $\|gXg^* - H\operatorname{tr}(QX)P\|\le32\|X\|$ uniformly in the twist.
+\end{theorem}
+\begin{proof}
+\leanok
+Conjugate into the diagonal frame. The off-diagonal entries have phases of modulus one and the residual diagonal entries have factors $e^{-t}$. The projector formulas are Lipschitz even at the poles. Cross-multiply two heights to bound the variation of the normalized bend.
+\end{proof}
+
+\begin{theorem}[Radial slices of the bend band]\label{node-sectors}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_short_radial, Kontorovich.ApollonianLocalGlobal.InnerCell.short_upper, Kontorovich.ApollonianLocalGlobal.spin_cover_sum, Kontorovich.ApollonianLocalGlobal.spin_moving_sector_count, Kontorovich.ApollonianLocalGlobal.spin_cap_interval, Kontorovich.ApollonianLocalGlobal.spin_cap_cover, Kontorovich.ApollonianLocalGlobal.spinCutBend_le, Kontorovich.ApollonianLocalGlobal.spinBendBand_height, Kontorovich.ApollonianLocalGlobal.spin_bend_radial_gap, Kontorovich.ApollonianLocalGlobal.spin_bend_sector_count}
+\leanok
+\uses{node-rankone,node-spectral-caps}
+A cover of the band by angular cells of radial spread at most $wY$ costs $16cwY^\delta$ times total angular mass plus $32BY^\theta$ per cell.
+\end{theorem}
+\begin{proof}
+\leanok
+Start at the smallest occupied height in a cell and use twice the spread for a half-open interval. Apply the bisector count to each interval and sum. The linear upper bound for the bend keeps every occupied cell above the counting threshold.
+\end{proof}
+
+\begin{theorem}[Moving boundary in BK Lemma 5.3]\label{node-bendband}
+\lean{Kontorovich.ApollonianLocalGlobal.spin_phase_box, Kontorovich.ApollonianLocalGlobal.spinBendScale_nonneg, Kontorovich.ApollonianLocalGlobal.spin_sector_width, Kontorovich.ApollonianLocalGlobal.spin_sector_list_scale, Kontorovich.ApollonianLocalGlobal.spin_net_cost, Kontorovich.ApollonianLocalGlobal.spin_band_cost, Kontorovich.ApollonianLocalGlobal.spin_bend_band_count}
+\leanok
+\uses{node-outer,node-capnet,node-sectors}
+Under the small-cap mass estimate and the scale inequalities, the bend band contains at most $J(\xi K Y^\delta+Y^{\delta-\alpha})$ signed points. The phase cost on the box is bounded by $19008\pi\|X_s\|\,wX^2Y_1Y_2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Set $r=Y^{-\alpha}$ and bound the relative spread by a constant times $\xi+r+1/Y$. The six powers of inverse radius from the two net sizes are absorbed by $\theta\le\delta-7\alpha$. The rounded box gives $2p_1+p_2\le7X$.
+\end{proof}
+
+\begin{theorem}[Parabolic fixed directions]\label{node-cusps}
+\lean{Kontorovich.ApollonianLocalGlobal.spinLine_spinNorth, Kontorovich.ApollonianLocalGlobal.spinLine_spinSouth, Kontorovich.ApollonianLocalGlobal.exists_spin_pole_cusp, Kontorovich.ApollonianLocalGlobal.spinFrameParabolicRay_apply, Kontorovich.ApollonianLocalGlobal.exists_spin_frame_pole, Kontorovich.ApollonianLocalGlobal.exists_spin_frame_integral_cusp, Kontorovich.ApollonianLocalGlobal.exists_spin_frame_cusp}
+\leanok
+\uses{node-rankone,node-spin}
+The coordinate poles and the frame ray $(1,0,1,0)$ in each permutation are fixed by nontrivial unipotents of the signed group.
+\end{theorem}
+\begin{proof}
+\leanok
+Normalize the encoded ray by its trace between one and nine. For each distinct ordered pair check the signed product of the two reflections over the Gaussian integers and transfer to the complex group.
+\end{proof}
+
+\begin{theorem}[Geometric specialization]\label{node-basegeometry}
+\lean{Kontorovich.ApollonianLocalGlobal.shell_base_geometry}
+\leanok
+\uses{node-cusps,node-domain,node-cartan,node-exponent,node-spectral-boundary}
+The normalized angular limit has positive mass at every radius about each required pole and satisfies the upper global measure estimate.
+\end{theorem}
+\begin{proof}
+\leanok
+Use the finite domain and finite height sublevels. Apply the measure theorem and cancel the nonzero scalar relating the frame projector to the encoded ray.
+\end{proof}

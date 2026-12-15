@@ -1,0 +1,11 @@
+name = "kontorovich"
+version = "0.1.0"
+defaultTargets = ["Kontorovich"]
+
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "91adefe6461210c45db016e24d90cbff62062886"
+
+[[lean_lib]]
+name = "Kontorovich"

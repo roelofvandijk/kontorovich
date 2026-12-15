@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integral Apollonian gaskets · Lean blueprint</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Project links">
+    <a href="https://doi.org/10.1007/s00222-013-0475-y">Bourgain–Kontorovich · Original paper</a>
+    <a href="#corrections">Corrections</a>
+    <a href="#changes">Mathematical changes in the Lean proof versus the paper</a>
+  </nav>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="kicker">BK Theorem 1.2 &nbsp; / &nbsp; Lean 4.36</p>
+      <h1 id="title">Integral Apollonian gaskets</h1>
+      <p class="lead">In every primitive integral Apollonian packing, almost every admissible positive integer occurs as a curvature.</p>
+      <p class="formula" aria-label="The exceptional count is at most C sub P times N to the power one minus eta.">
+        |<i>X</i><sub><i>P</i></sub>(<i>N</i>)| ≤ <i>C</i><sub><i>P</i></sub> <i>N</i><sup>1−<i>η</i></sup>
+      </p>
+      <p class="note"><i>X</i><sub><i>P</i></sub>(<i>N</i>) consists of the positive integers up to <i>N</i> that occur as curvatures in <i>P</i> modulo every positive integer but do not occur in <i>P</i> itself. The rational exponent <i>η</i> lies in (0, 1) and is independent of <i>P</i>.</p>
+      <p class="study"><a href="#node-packingthm">Read the theorem</a> · <a href="#Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.theorem_1_2">Lean statement</a></p>
+    </div>
+    <figure>
+      <a href="#Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.unitGasket_bends" aria-label="Open the packing example">@@SVG@@</a>
+      <figcaption>Initial bends (−1, 2, 2, 3) · <a href="#Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.unitGasket_bends">Lean example</a></figcaption>
+    </figure>
+  </section>
+  <section id="corrections">
+    <h2>Corrections and clarification</h2>
+    @@SUMMARY@@
+  </section>
+  <section id="chapters">
+    <h2>Proof</h2>
+    <p class="note">BK refers to the paper. The chapter numbers below belong to this exposition.</p>
+    @@CHAPTERS@@
+  </section>
+  <section id="changes" class="comparison-page">
+    <h2>Mathematical changes in the Lean proof versus the paper</h2>
+    @@CHANGES@@
+  </section>
+  <footer><a href="#top">Back to the theorem</a> <a href="#chapters">Proof</a> <a href="#changes">Mathematical changes in the Lean proof versus the paper</a></footer>
+</main>
+<dialog class="source-page" aria-labelledby="source-title">
+  <form method="dialog"><button>Close</button></form>
+  <div id="excerpt"></div>
+</dialog>
+@@SOURCES@@
+<script>
+window.MathJax = {startup:{typeset:false},svg:{fontCache:'local'}};
+</script>
+<script>@@MATH@@</script>
+<script>
+const byId = id => document.getElementById(id);
+const viewer = document.querySelector('dialog');
+viewer.addEventListener('close', () => {
+  if (byId(decodeURIComponent(location.hash.slice(1))) instanceof HTMLTemplateElement)
+    history.replaceState(null, '', location.pathname + location.search);
+});
+let queue = MathJax.startup.promise;
+function typeset(ch) {
+  if (!ch || ch.dataset.rendered) return;
+  ch.dataset.rendered = 'yes';
+  queue = queue.then(() => MathJax.typesetPromise([ch]));
+}
+typeset(byId('corrections'));
+for (const ch of document.querySelectorAll('.chapter, #changes > details')) {
+  ch.addEventListener('toggle', () => { if (ch.open) typeset(ch); });
+}
+function follow() {
+  const target = byId(decodeURIComponent(location.hash.slice(1)));
+  if (target instanceof HTMLTemplateElement) {
+    const excerpt = byId('excerpt');
+    excerpt.replaceChildren(target.content.cloneNode(true));
+    excerpt.querySelector('h2').id = 'source-title';
+    if (!viewer.open) viewer.showModal();
+    viewer.scrollTop = 0;
+    return;
+  }
+  if (viewer.open) viewer.close();
+  if (!target) return;
+  for (let e = target; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true;
+  typeset(target.closest('.chapter, #changes > details'));
+  queue.then(() => { if (byId(decodeURIComponent(location.hash.slice(1))) === target) target.scrollIntoView(); });
+}
+window.addEventListener('hashchange', follow);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (link && link.hash && link.hash === location.hash) follow();
+});
+follow();
+</script>
+<!-- MathJax SVG bundle, Apache License 2.0. -->
+<!-- @@LICENSE@@ -->
+</body>
+</html>

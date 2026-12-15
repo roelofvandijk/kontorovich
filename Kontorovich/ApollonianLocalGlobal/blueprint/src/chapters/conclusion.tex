@@ -1,0 +1,65 @@
+\chapter{Exceptional-set bound}\label{chap-conclusion}
+
+\begin{lemma}[Reduction from explicit analytic hypotheses]\label{node-reduction}
+\lean{Kontorovich.ApollonianLocalGlobal.exception_count_of_label_estimates}
+\leanok
+\uses{node-shell-family}
+If one family supplies all four global loss bounds with the same
+$0<\eta<1$ and constant $C$ for every label, then
+$|X_s(N)|\leq16C N^{1-\eta}$ for every $N\geq1$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{node-labels,node-loss}
+For each missing admissible integer, the four losses sum to at least one on a label representing it locally.
+Sum over the four label sets with nonnegative losses. Each label
+has four contributions at most $C N^{1-\eta}$.
+\end{proof}
+
+\begin{theorem}[Arithmetic power saving]\label{node-endpoint}
+\lean{Kontorovich.ApollonianLocalGlobal.exception_count_effective}
+\leanok
+\uses{node-seed}
+The counting estimates fix a single exponent $0<\eta<1$. For each primitive integral seed $s$ there is a constant $C_s>0$ such that
+\[
+             |X_s(N)|\leq C_s N^{1-\eta}\qquad(N\geq 1).
+\]
+\end{theorem}
+\begin{proof}
+\uses{node-analytic,node-reduction}
+\leanok
+Applying the exceptional-set reduction to the four global bounds gives the stated estimate.
+\end{proof}
+
+\begin{theorem}[Tangent triples and recursive gaps]\label{node-geometric}
+\lean{Kontorovich.ApollonianLocalGlobal.circleOfCenter_eval, Kontorovich.ApollonianLocalGlobal.circleOfCenter_unit, Kontorovich.ApollonianLocalGlobal.circleOfLine_eval, Kontorovich.ApollonianLocalGlobal.circleOfLine_unit, Kontorovich.ApollonianLocalGlobal.CircleFrame.ofEuclideanPacking, Kontorovich.ApollonianLocalGlobal.CircleContact, Kontorovich.ApollonianLocalGlobal.CircleFrame.norm_pairings, Kontorovich.ApollonianLocalGlobal.circleTangent_finite_contact, Kontorovich.ApollonianLocalGlobal.CircleFrame.mem_gap_iff, Kontorovich.ApollonianLocalGlobal.CircleFrame.fills_gap_iff, Kontorovich.ApollonianLocalGlobal.CircleFrame.eq_circle_or_opposite, Kontorovich.ApollonianLocalGlobal.CircleFrame.opposite_inside_gap, Kontorovich.ApollonianLocalGlobal.CircleFrame.gap_refined_iff, Kontorovich.ApollonianLocalGlobal.CircleFrame.Fills, Kontorovich.ApollonianLocalGlobal.CircleFrame.mem_packing_iff, Kontorovich.ApollonianLocalGlobal.CircleFrame.packing_disjoint, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.gasketBends_eq}
+\leanok
+\uses{node-seed}
+Recursive insertion in the four gaps gives pairwise disjoint open disks. Their distinct signed bends are precisely the coordinates in the reflection orbit.
+\end{theorem}
+\begin{proof}
+\leanok
+Start with disjoint disks in Euclidean contact, allowing opposed parallel lines. For the example with bends $(-1,2,2,3)$, the enclosing circle is the unit circle. The three inner circles have centres $(\pm 1/2,0)$ and $(0,2/3)$ and radii $1/2,1/2,1/3$. The proof checks contact and disjointness before applying the general construction. Disjointness gives positive total bend by connectedness of the plane. The inversive Gram matrix has diagonal $1$ and off-diagonal $-1$. Its inverse gives Descartes' equation and the two completions of a fixed triple. For the four signed disk equations $v_i$ at a point outside the closed disks, gap $i$ is selected by $2v_i>\sum_j v_j$. Removing the new closed disk leaves the three child gaps. Cancel adjacent repeated flips to reach exactly the recursively inserted disks. Reroot at a frame containing either disk to prove non-overlap. The same reflection acts on the bend coordinate, and divisibility propagates from the initial four bends.
+\end{proof}
+
+\begin{theorem}[BK Theorem 1.2 for integral packings]\label{node-packingthm}
+\lean{Kontorovich.ApollonianLocalGlobal.exception_count_effective, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.gasket_admissible, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.missing, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.unitGasket_bends, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.missing_eq, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.effective_from_counting, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.effective_bound, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.theorem_1_2, Kontorovich.ApollonianLocalGlobal.PrimitiveIntegralPacking.theorem_1_2_effective}
+\leanok
+\uses{node-geometric,node-mod24}
+One rational $0<\eta<1$ works for every primitive integral packing. The number of positive integers through $N$ that occur as curvatures modulo every positive integer but never occur in the packing is at most $C N^{1-\eta}$, where $C$ may depend on the packing.
+\end{theorem}
+\begin{proof}
+\uses{node-analytic,node-reduction,node-rate}
+\leanok
+The equality of the packing bends and the orbit bends identifies the two exceptional sets. Apply the arithmetic bound to the initial quadruple. This argument uses admissibility modulo every positive integer. The separate equivalence in BK Remark 2.4 allows one to test admissibility modulo $24$.
+
+The scalar gap in BK (4.6) is at least $a=3^{-11234000}$. The common saving
+in BK (4.10) is at least $a/16000$. Thus the shell estimates, the dyadic
+sum and the bound for the four losses use the same rational margin
+$g=a/(16000\cdot22)$. Substitution gives
+\[
+  \eta=\frac{g}{240}\left(\frac{g^2}{384}\right)^2\frac{1}{100000}.
+\]
+The exponent is independent of the packing. The proof gives existence
+of the constant $C(P)$ without a numerical bound.
+\end{proof}

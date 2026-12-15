@@ -1,0 +1,71 @@
+\chapter{Weighted windows and the four losses}\label{chap-windows}
+
+\begin{definition}[Window and representation counts]\label{node-window}
+\lean{Kontorovich.ApollonianLocalGlobal.Window, Kontorovich.ApollonianLocalGlobal.BoxEnsemble, Kontorovich.ApollonianLocalGlobal.count, Kontorovich.ApollonianLocalGlobal.major, Kontorovich.ApollonianLocalGlobal.minor}
+\leanok
+\uses{node-forms}
+A row carries a pair of reflection words, a pair $(x,y)$, and
+a nonnegative weight. Compose the words in the prescribed order, apply a
+common label permutation and evaluate $F_v(2x,y)-v_0$. Write $C_e(n)$ for the
+count with the primitive-pair indicator and $C_t(n)$ for the count with
+truncated weight $\sum_{d\mid(2x,y),\,d<U}\mu(d)$. Both use the same list of
+rows, including repetitions. The corresponding kernel sums are $M_e(n)$
+and $M_t(n)$, and the signed minor term is $C_t(n)-M_t(n)$.
+\end{definition}
+
+\begin{lemma}[Box factorization]\label{node-box}
+\lean{Kontorovich.ApollonianLocalGlobal.rectangularRows_pair_weight, Kontorovich.ApollonianLocalGlobal.count_tail_le_rectangular}
+\leanok
+\uses{node-window}
+On $[1,X]\times[1,Y]$ the sum of row weights at a fixed pair is the spatial
+weight at that pair times the total word mass $m$. If the spatial weights
+belong to $[0,1]$, the $L^1$ count truncation error over any finite set is
+at most $4XYm/U$.
+\end{lemma}
+\begin{proof}
+\leanok
+Sum over the full word list at a fixed pair. For the tail, first charge each
+row to divisors $d\geq U$ of $(2x,y)$, then sum by divisor.
+The box count retains $\gcd(2,d)$ in the bound for $d\mid 2x$ and $d\mid y$.
+\end{proof}
+
+\begin{lemma}[Two truncation transfers]\label{node-tail}
+\lean{Kontorovich.ApollonianLocalGlobal.BoxEnsemble.transfers}
+\leanok
+\uses{node-box}
+If the word mass and the target $L^1$ norm of the grouped major sum at
+each pair are at most $M$, then
+\[
+  \sum_n |C_e(n)-C_t(n)|\leq 4XYM/U,\qquad
+  \sum_n |M_e(n)-M_t(n)|\leq 4XYM/U .
+\]
+Both sums run over the same finite target set.
+\end{lemma}
+\begin{proof}
+\leanok
+Use the rectangular count bound for the first inequality. For the second,
+the primitive and truncated factors depend only on the pair, so group all
+words at each pair before applying the absolute value and the divisor bound.
+\end{proof}
+
+\begin{lemma}[A missing value costs one]\label{node-loss}
+\lean{Kontorovich.ApollonianLocalGlobal.count_zero, Kontorovich.ApollonianLocalGlobal.scalar_transfer, Kontorovich.ApollonianLocalGlobal.count_le_label_losses}
+\leanok
+\uses{node-window,node-labels}
+Each missing admissible value can be charged to the sum of four nonnegative
+losses on one of its admissible labels:
+\[
+  \max(0,2-M_e)+|C_e-C_t|+|M_e-M_t|+(C_t-M_t)^2 .
+\]
+Hence the exceptional count is at most the sum of the losses over the four
+label sets.
+\end{lemma}
+\begin{proof}
+\leanok
+The exact count vanishes at a missing bend by the shifted-form representation.
+Put $z=C_t-M_t$. The first three terms are at least $2+z$ by the scalar
+inequalities underlying the absolute values and the shortfall. Consequently
+the total is at least $2+z+z^2\geq 1$. Choose a label using the label cover,
+then sum over all four nonnegative contributions.
+\end{proof}
+
